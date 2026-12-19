@@ -4972,7 +4972,7 @@ body::before, body::after {
                             </transition-group>
 
                             <button @click="addTestOption" class="text-sm font-bold text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1.5 mt-2">
-                                <i class="fa-solid fa-plus-circle"></i> Thêm tiêu chí
+                                <i class="fa-solid fa-plus-circle"></i> Thêm tiêu chí dự phòng cho hoạt động này
                             </button>
                         </div>
 
@@ -5019,10 +5019,13 @@ body::before, body::after {
                                         {{ scenario.diff > 0 ? '+' : '' }}{{ scenario.diff }}đ
                                     </span>
                                 </div>
-                                <div v-if="scenario.duplicateCriteriaAssignments && scenario.duplicateCriteriaAssignments.length"
+                                <p v-if="scenario.mergedWithMatchingDisabled" class="text-xs font-medium text-slate-500 px-1">
+                                    Kết quả không thay đổi khi giả định các hoạt động liên quan được duyệt.
+                                </p>
+                                <div v-if="scenario.candidateOptionReasons && scenario.candidateOptionReasons.length"
                                      class="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 space-y-1 text-xs font-medium leading-relaxed text-amber-900">
-                                    <p v-for="item in scenario.duplicateCriteriaAssignments" :key="scenario.key + '-duplicate-' + item.criteriaId">
-                                        Tiêu chí [{{ item.criteriaId }}] {{ item.criteriaName }} đã được duyệt bởi hoạt động {{ item.activityName }}.
+                                    <p v-for="item in scenario.candidateOptionReasons" :key="scenario.key + '-criterion-reason-' + item.criteriaId">
+                                        <strong>[{{ item.criteriaId }}] {{ item.criteriaName }}:</strong> {{ item.reason }}
                                     </p>
                                 </div>
                                 <p v-else-if="scenario.diff <= 0 && scenario.decisionReason"
@@ -5505,9 +5508,10 @@ const ALL_CATEGORIES = [
                 { id: "tc4.1.5", name: "Góp phần xây dựng tốt hình ảnh sinh viên Bách khoa với các cơ quan, tổ chức hay doanh nghiệp được Đại học ghi nhận", maxPoints: 4 }
             ]},
             { id: "g4.2", name: "Nhóm Trách nhiệm tham gia các hoạt động xã hội được ghi nhận, biểu dương, khen thưởng", maxPoints: 12, criteria: [
-                { id: "tc4.2.1", name: "Đạt loại Khá trở lên khi tham gia học \"Lớp bồi dưỡng nhận thức về Đảng\"", maxPoints: 6 },
-                { id: "tc4.2.2", name: "Được kết nạp Đảng hoặc được chuyển Đảng chính thức", maxPoints: 6 },
-                { id: "tc4.2.3", name: "Được cơ quan, công ty hoặc tổ chức hợp pháp nơi thực tập đánh giá hoàn thành tốt nhiệm vụ trở lên", maxPoints: 6 }
+                { id: "tc4.2.1", name: "Được giấy khen, bằng khen của tổ chức Đoàn, Hội, Đại học hoặc chính quyền địa phương", maxPoints: 6 },
+                { id: "tc4.2.2", name: "Đạt loại Khá trở lên khi tham gia học \"Lớp bồi dưỡng nhận thức về Đảng\"", maxPoints: 6 },
+                { id: "tc4.2.3", name: "Được kết nạp Đảng hoặc được chuyển Đảng chính thức", maxPoints: 6 },
+                { id: "tc4.2.4", name: "Được cơ quan, công ty hoặc tổ chức hợp pháp nơi thực tập đánh giá hoàn thành tốt nhiệm vụ trở lên", maxPoints: 6 }
             ]}
         ]
     },
@@ -5563,6 +5567,32 @@ ALL_CATEGORIES.forEach(cat => {
         });
     });
 });
+
+
+// Phiên bản cấu trúc mã tiêu chí. Mục 4 - Nhóm 2 đã được chèn tiêu chí mới ở đầu.
+const CRITERIA_SCHEMA_VERSION = 2;
+const LEGACY_CRITERIA_ID_MAP = {
+    "tc4.2.1": "tc4.2.2", // Đạt loại Khá khi học lớp nhận thức về Đảng
+    "tc4.2.2": "tc4.2.3", // Được kết nạp Đảng / chuyển Đảng chính thức
+    "tc4.2.3": "tc4.2.4"  // Được nơi thực tập đánh giá hoàn thành tốt nhiệm vụ
+};
+const migrateLegacyCriteriaData = (rawActivities, rawAssumedIds) => {
+    const migratedActivities = JSON.parse(JSON.stringify(Array.isArray(rawActivities) ? rawActivities : []));
+    migratedActivities.forEach(activity => {
+        (Array.isArray(activity.options) ? activity.options : []).forEach(option => {
+            if (!option || !option.criteriaId) return;
+            const oldId = option.criteriaId;
+            const newId = LEGACY_CRITERIA_ID_MAP[oldId];
+            if (!newId) return;
+            option.criteriaId = newId;
+            if (typeof option.searchQuery === "string" && option.searchQuery.startsWith(`[${oldId}]`)) {
+                option.searchQuery = `[${newId}] ${CRITERIA_MAP[newId]?.name || ""}`.trim();
+            }
+        });
+    });
+    const migratedAssumedIds = [...new Set((Array.isArray(rawAssumedIds) ? rawAssumedIds : []).map(id => LEGACY_CRITERIA_ID_MAP[id] || id).filter(id => CRITERIA_MAP[id]))];
+    return { activities: migratedActivities, assumedCriteriaIds: migratedAssumedIds };
+};
 
 createApp({
     setup() {
@@ -5700,11 +5730,22 @@ createApp({
                 const legacyMigrationDone = localStorage.getItem(legacyMigrationKey);
                 if (snapshot.exists) {
                     const userData = snapshot.data() || {};
-                    const stored = userData.activities;
-                    activities.value = Array.isArray(stored) ? stored : [];
-                    assumedCriteriaIds.value = Array.isArray(userData.assumedCriteriaIds)
-                        ? [...new Set(userData.assumedCriteriaIds.filter(id => CRITERIA_MAP[id]))]
-                        : [];
+                    const stored = Array.isArray(userData.activities) ? userData.activities : [];
+                    const storedAssumed = Array.isArray(userData.assumedCriteriaIds) ? userData.assumedCriteriaIds : [];
+                    const needsCriteriaMigration = Number(userData.criteriaSchemaVersion || 0) < CRITERIA_SCHEMA_VERSION;
+                    const migrated = needsCriteriaMigration
+                        ? migrateLegacyCriteriaData(stored, storedAssumed)
+                        : { activities: stored, assumedCriteriaIds: [...new Set(storedAssumed.filter(id => CRITERIA_MAP[id]))] };
+                    activities.value = migrated.activities;
+                    assumedCriteriaIds.value = migrated.assumedCriteriaIds;
+                    if (needsCriteriaMigration) {
+                        await docRef.set({
+                            activities: migrated.activities,
+                            assumedCriteriaIds: migrated.assumedCriteriaIds,
+                            criteriaSchemaVersion: CRITERIA_SCHEMA_VERSION,
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+                    }
                     if (!legacyMigrationDone) localStorage.setItem(legacyMigrationKey, user.uid);
                 } else {
                     let localActivities = [];
@@ -5722,11 +5763,13 @@ createApp({
                             console.warn('Không thể đọc dữ liệu cũ trên trình duyệt:', migrationError);
                         }
                     }
-                    activities.value = localActivities;
-                    assumedCriteriaIds.value = [];
+                    const migratedLocal = migrateLegacyCriteriaData(localActivities, []);
+                    activities.value = migratedLocal.activities;
+                    assumedCriteriaIds.value = migratedLocal.assumedCriteriaIds;
                     await docRef.set({
-                        activities: localActivities,
-                        assumedCriteriaIds: [],
+                        activities: migratedLocal.activities,
+                        assumedCriteriaIds: migratedLocal.assumedCriteriaIds,
+                        criteriaSchemaVersion: CRITERIA_SCHEMA_VERSION,
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     }, { merge: true });
                     if (!legacyMigrationDone) localStorage.setItem(legacyMigrationKey, user.uid);
@@ -5756,6 +5799,7 @@ createApp({
                 await saveDocRef(user.uid).set({
                     activities: payload,
                     assumedCriteriaIds: assumedPayload,
+                    criteriaSchemaVersion: CRITERIA_SCHEMA_VERSION,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
                 if (currentUser.value && currentUser.value.uid === user.uid) saveState.value = 'saved';
@@ -5805,7 +5849,7 @@ createApp({
             saveTimer = setTimeout(async () => {
                 if (!currentUser.value || currentUser.value.uid !== uid || !dataLoaded.value) return;
                 try {
-                    await saveDocRef(uid).set({ activities: payload, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+                    await saveDocRef(uid).set({ activities: payload, criteriaSchemaVersion: CRITERIA_SCHEMA_VERSION, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
                     if (currentUser.value && currentUser.value.uid === uid) saveState.value = 'saved';
                 } catch (error) {
                     if (currentUser.value && currentUser.value.uid === uid) saveState.value = 'error';
@@ -5826,6 +5870,7 @@ createApp({
                 try {
                     await saveDocRef(uid).set({
                         assumedCriteriaIds: payload,
+                        criteriaSchemaVersion: CRITERIA_SCHEMA_VERSION,
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     }, { merge: true });
                     if (currentUser.value && currentUser.value.uid === uid) saveState.value = 'saved';
@@ -6265,6 +6310,50 @@ createApp({
                 const words = clean.split(/\s+/).filter(Boolean);
                 return words.length > 5 ? words.slice(0, 5).join(' ') + '...' : clean;
             };
+            // Theo vết chuỗi điều chuyển để giải thích vì sao một tiêu chí đang có chủ
+            // không thể được giải phóng mà vẫn giữ nguyên toàn bộ điểm của các hoạt động cũ.
+            const describeReallocationChain = (startOwnerIndex, occupiedCriteriaId, beforeActs, beforeResult, assumedIds) => {
+                if (startOwnerIndex < 0) return '';
+                const visitedActivities = new Set([startOwnerIndex]);
+                const visitedCriteria = new Set([occupiedCriteriaId]);
+
+                const walk = (activityIndex, currentCriteriaId, depth = 0) => {
+                    const activity = beforeActs[activityIndex];
+                    if (!activity || depth >= 5) return '';
+                    const alternatives = [...new Set((activity.options || [])
+                        .map(option => option && option.criteriaId)
+                        .filter(id => id && id !== currentCriteriaId && CRITERIA_MAP[id]))];
+                    if (!alternatives.length) return `hoạt động ${activity.name} không có tiêu chí thay thế`;
+
+                    const details = alternatives.map(criteriaId => {
+                        if (assumedIds.includes(criteriaId)) {
+                            return `[${criteriaId}] đã nằm trong các tiêu chí mục tiêu`;
+                        }
+                        const holderIndex = beforeActs.findIndex((other, index) =>
+                            index !== activityIndex &&
+                            getAssignedCriteriaId(other, beforeResult, index) === criteriaId
+                        );
+                        if (holderIndex < 0) {
+                            return `[${criteriaId}] hiện chưa có hoạt động nào sử dụng`;
+                        }
+                        const holder = beforeActs[holderIndex];
+                        if (visitedActivities.has(holderIndex) || visitedCriteria.has(criteriaId)) {
+                            return `[${criteriaId}] lại dẫn về hoạt động ${holder.name}`;
+                        }
+                        visitedActivities.add(holderIndex);
+                        visitedCriteria.add(criteriaId);
+                        const nested = walk(holderIndex, criteriaId, depth + 1);
+                        return `[${criteriaId}] đang do ${holder.name} sử dụng${nested ? `; ${nested}` : ''}`;
+                    });
+                    return `hoạt động ${activity.name} có phương án khác: ${[...new Set(details)].join(' hoặc ')}`;
+                };
+
+                const chain = walk(startOwnerIndex, occupiedCriteriaId);
+                return chain
+                    ? ` Không thể giải phóng tiêu chí này mà vẫn giữ nguyên các tiêu chí đang được tính: ${chain}.`
+                    : '';
+            };
+
             const getDecisionReason = (beforeActs, beforeResult, newCriteriaId, diff, assumedIds, includeDisabled = false) => {
                 if (diff < 0) return `Phương án mới làm giảm ${Math.abs(diff)}đ điểm trần.`;
                 if (!newCriteriaId) return 'Không tìm được tiêu chí có thể làm tăng điểm trần.';
@@ -6342,21 +6431,49 @@ createApp({
                         }).filter(Boolean)
                     : [];
 
-                // Chỉ báo tiêu chí đã được dùng khi hoạt động mới không làm tăng điểm trần.
-                const duplicateCriteriaAssignments = [];
-                if (diff <= 0 && newCriteriaId) {
+                // Giải thích riêng TỪNG tiêu chí của hoạt động mới khi không tăng điểm trần.
+                // Một tiêu chí có thể bị trùng hoạt động; tiêu chí khác có thể bị chặn bởi
+                // giới hạn nhóm/mục hoặc đã được tính trong bộ tiêu chí mục tiêu.
+                const candidateOptionReasons = diff <= 0 ? cleanOptions.map(option => {
+                    const criteriaId = option.criteriaId;
+                    const meta = CRITERIA_MAP[criteriaId];
                     const ownerIndex = beforeActs.findIndex((act, index) =>
                         act._analysisKey !== editedActivityKey &&
-                        !(includeDisabled && act.enabled === false) &&
-                        getAssignedCriteriaId(act, beforeResult, index) === newCriteriaId
+                        getAssignedCriteriaId(act, beforeResult, index) === criteriaId
                     );
-                    if (ownerIndex >= 0) duplicateCriteriaAssignments.push({
-                        criteriaId: newCriteriaId,
-                        criteriaName: getCriteriaShortName(newCriteriaId),
-                        activityName: beforeActs[ownerIndex].name,
-                        activityKey: beforeActs[ownerIndex]._analysisKey
-                    });
-                }
+
+                    let reason = '';
+                    if (ownerIndex >= 0) {
+                        const owner = beforeActs[ownerIndex];
+                        reason = includeDisabled && owner.enabled === false
+                            ? `đang được giả định duyệt cùng hoạt động ${owner.name}.`
+                            : `đã được duyệt bởi hoạt động ${owner.name}.`;
+                        reason += describeReallocationChain(ownerIndex, criteriaId, beforeActs, beforeResult, assumedIds);
+                    } else if (assumedIds.includes(criteriaId)) {
+                        reason = 'đã được tính trong các tiêu chí mục tiêu.';
+                    } else if (meta) {
+                        const category = categories.value.find(item => item.id === meta.catId);
+                        const group = category?.groups?.find(item => item.id === meta.groupId);
+                        const groupScore = Number(beforeResult.breakdown?.groups?.[meta.groupId] || 0);
+                        const categoryScore = Number(beforeResult.breakdown?.categories?.[meta.catId] || 0);
+
+                        if (group && groupScore >= group.maxPoints) {
+                            reason = `nhóm ${shortGroupName(group.name)} đã đạt tối đa ${group.maxPoints}đ.`;
+                        } else if (category && categoryScore >= category.maxPoints) {
+                            reason = `${category.name.split(':')[0]} đã đạt tối đa ${category.maxPoints}đ.`;
+                        } else if (beforeResult.score >= 100) {
+                            reason = 'tổng điểm trần đã đạt 100đ.';
+                        }
+                    }
+
+                    if (!reason) reason = 'không tạo thêm điểm trần trong phương án phân bổ tối ưu hiện tại.';
+                    return {
+                        criteriaId,
+                        criteriaName: getCriteriaShortName(criteriaId),
+                        reason,
+                        activityKey: ownerIndex >= 0 ? beforeActs[ownerIndex]._analysisKey : ''
+                    };
+                }) : [];
 
                 return {
                     baseScore: beforeResult.score,
@@ -6365,7 +6482,7 @@ createApp({
                     newCriteriaId,
                     newCriteriaMax: getCriteriaMaxPoints(newCriteriaId),
                     categoryDeltas,
-                    duplicateCriteriaAssignments,
+                    candidateOptionReasons,
                     hideAllocationDetails: diff <= 0,
                     decisionReason: diff <= 0
                         ? getDecisionReason(beforeActs, beforeResult, newCriteriaId, diff, assumedIds, includeDisabled)
@@ -6375,16 +6492,21 @@ createApp({
                 };
             };
 
+            // Chỉ so sánh KẾT QUẢ THỰC SỰ của hai kịch bản.
+            // Không dùng phần diễn giải làm điều kiện tách kịch bản: cùng kết quả điểm
+            // nhưng nguyên nhân mô tả khác nhau vẫn phải gộp thành một kết quả.
+            // Khi không tăng điểm, newCriteriaId chỉ là lựa chọn nội bộ của bộ tối ưu
+            // và không được hiển thị, vì vậy không dùng nó để tách hai kịch bản.
             const outcomeSignature = result => JSON.stringify({
+                recommendation: result.diff > 0 ? 'NEN_THAM_GIA' : 'KHONG_NEN_THAM_GIA',
                 diff: result.diff,
-                newCriteriaId: result.newCriteriaId,
-                categoryDeltas: (result.categoryDeltas || []).map(item => ({ id: item.id, delta: item.delta })),
+                newCriteriaId: result.diff > 0 ? result.newCriteriaId : '',
+                categoryDeltas: (result.categoryDeltas || [])
+                    .map(item => ({ id: item.id, delta: item.delta }))
+                    .sort((a, b) => a.id.localeCompare(b.id)),
                 reassignments: [...(result.reassignments || [])]
                     .map(item => ({ key: item.key, oldTc: item.oldTc, newTc: item.newTc }))
-                    .sort((a, b) => a.key.localeCompare(b.key)),
-                duplicateCriteriaAssignments: (result.duplicateCriteriaAssignments || [])
-                    .map(item => ({ criteriaId: item.criteriaId, activityKey: item.activityKey })),
-                decisionReason: result.diff <= 0 ? result.decisionReason : ''
+                    .sort((a, b) => a.key.localeCompare(b.key))
             });
             const notApprovedResult = solveScenario(activeBeforeActs, activeAfterActs, false, assumedIdsForAnalysis);
             const matchedApprovedResult = solveScenario(matchedBeforeActs, matchedAfterActs, true, assumedIdsForAnalysis);
@@ -6412,7 +6534,8 @@ createApp({
                     displayScenarios: [{
                         key: 'single-result',
                         title: 'Kết quả phân tích',
-                        ...notApprovedResult
+                        ...notApprovedResult,
+                        mergedWithMatchingDisabled: matchingDisabledActs.length > 0
                     }]
                 };
             }
@@ -6578,7 +6701,8 @@ createApp({
         const confirmReset = () => { if(confirm("Xóa toàn bộ danh sách hoạt động?")) { activities.value = []; showAdvice.value = false; cancelEdit(); triggerToast("Đã làm sạch dữ liệu!"); }};
         const exportJSON = () => {
             const backup = {
-                version: 2,
+                version: 3,
+                criteriaSchemaVersion: CRITERIA_SCHEMA_VERSION,
                 activities: activities.value,
                 assumedCriteriaIds: assumedCriteriaIds.value
             };
@@ -6598,10 +6722,16 @@ createApp({
                         : (parsed && Array.isArray(parsed.activities) ? parsed.activities : null);
                     if (!importedActivities) throw new Error('Invalid backup format');
                     importedActivities.forEach((a, i) => { if(!a.id) a.id = Date.now() + Math.random() + i; });
-                    activities.value = importedActivities;
-                    assumedCriteriaIds.value = Array.isArray(parsed.assumedCriteriaIds)
-                        ? [...new Set(parsed.assumedCriteriaIds.filter(id => CRITERIA_MAP[id]))]
-                        : [];
+                    const importedAssumed = Array.isArray(parsed.assumedCriteriaIds) ? parsed.assumedCriteriaIds : [];
+                    const importedSchemaVersion = Number(parsed.criteriaSchemaVersion || 0);
+                    const importedData = importedSchemaVersion < CRITERIA_SCHEMA_VERSION
+                        ? migrateLegacyCriteriaData(importedActivities, importedAssumed)
+                        : {
+                            activities: importedActivities,
+                            assumedCriteriaIds: [...new Set(importedAssumed.filter(id => CRITERIA_MAP[id]))]
+                        };
+                    activities.value = importedData.activities;
+                    assumedCriteriaIds.value = importedData.assumedCriteriaIds;
                     triggerToast("Nhập dữ liệu thành công!"); cancelEdit();
                 } catch (err) {
                     triggerToast("Lỗi định dạng file JSON!");
