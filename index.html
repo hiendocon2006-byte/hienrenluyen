@@ -5022,16 +5022,14 @@ body::before, body::after {
                                 <p v-if="scenario.mergedWithMatchingDisabled" class="text-xs font-medium text-slate-500 px-1">
                                     Kết quả không thay đổi khi giả định các hoạt động liên quan được duyệt.
                                 </p>
-                                <div v-if="scenario.candidateOptionReasons && scenario.candidateOptionReasons.length"
-                                     class="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 space-y-1 text-xs font-medium leading-relaxed text-amber-900">
-                                    <p v-for="item in scenario.candidateOptionReasons" :key="scenario.key + '-criterion-reason-' + item.criteriaId">
-                                        <strong>[{{ item.criteriaId }}] {{ item.criteriaName }}:</strong> {{ item.reason }}
-                                    </p>
+                                <div v-if="scenario.diff <= 0 && scenario.decisionReasons && scenario.decisionReasons.length"
+                                     class="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-xs leading-relaxed text-amber-900 space-y-1.5">
+                                    <div v-for="item in scenario.decisionReasons" :key="scenario.key + '-reason-' + item.criteriaId" class="flex items-start gap-1.5">
+                                        <span class="font-extrabold shrink-0">[{{ item.criteriaId }}]</span>
+                                        <span>{{ item.reason }}</span>
+                                    </div>
+                                    <p class="pt-1 border-t border-amber-200/80 font-bold">{{ scenario.decisionConclusion }}</p>
                                 </div>
-                                <p v-else-if="scenario.diff <= 0 && scenario.decisionReason"
-                                   class="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs font-medium leading-relaxed text-amber-900">
-                                    {{ scenario.decisionReason }}
-                                </p>
 
                                 <div class="grid grid-cols-2 gap-3">
                                     <div class="rounded-lg border border-white/70 bg-white/65 p-3">
@@ -5994,13 +5992,24 @@ createApp({
                 ? Math.max(0, ...optionIds(candidateAct).map(id => CRITERIA_MAP[id].maxPoints))
                 : 0;
             const preferredCriteriaSet = new Set([...validAssumedIds, ...preferred.values()]);
-            const emptyCost = () => ({ changes: 0, changeWeight: 0, candidatePenalty: 0, optionOrder: 0 });
+            const emptyCost = () => ({ changes: 0, changeWeight: 0, skippedExisting: 0, candidatePenalty: 0, optionOrder: 0 });
             const compareCost = (a, b) => {
                 if (!b) return -1;
-                for (const key of ['changes', 'changeWeight', 'candidatePenalty', 'optionOrder']) {
+                for (const key of ['changes', 'changeWeight', 'skippedExisting', 'candidatePenalty', 'optionOrder']) {
                     if (a[key] !== b[key]) return a[key] - b[key];
                 }
                 return 0;
+            };
+            const addUnassignedCost = (cost, act, originalIndex) => {
+                const next = { ...cost };
+                const key = act && act._analysisKey;
+                if (key === 'new-candidate') return next;
+                if (key && preferred.has(key)) {
+                    next.changes += 1;
+                    next.changeWeight += acts.length - originalIndex;
+                }
+                next.skippedExisting += 1;
+                return next;
             };
             const addAssignmentCost = (cost, act, originalIndex, optionIndex, criteriaId) => {
                 const next = { ...cost };
@@ -6021,8 +6030,12 @@ createApp({
             const costForConfig = config => {
                 let cost = emptyCost();
                 acts.forEach((act, index) => {
+                    if (!isEligible(act)) return;
                     const optionIndex = config[index];
-                    if (optionIndex === undefined || optionIndex < 0 || !act.options?.[optionIndex]) return;
+                    if (optionIndex === undefined || optionIndex < 0 || !act.options?.[optionIndex]) {
+                        cost = addUnassignedCost(cost, act, index);
+                        return;
+                    }
                     cost = addAssignmentCost(cost, act, index, optionIndex, act.options[optionIndex].criteriaId);
                 });
                 return cost;
@@ -6048,7 +6061,7 @@ createApp({
                     optionIndex,
                     criteriaId: option && option.criteriaId,
                     points: option && CRITERIA_MAP[option.criteriaId] ? CRITERIA_MAP[option.criteriaId].maxPoints : 0
-                })).filter(item => item.criteriaId && CRITERIA_MAP[item.criteriaId]);
+                })).filter(item => item.criteriaId && CRITERIA_MAP[item.criteriaId] && !greedyCriteria.has(item.criteriaId));
                 options.sort((a, b) => {
                     const aSet = new Set(greedyCriteria); aSet.add(a.criteriaId);
                     const bSet = new Set(greedyCriteria); bSet.add(b.criteriaId);
@@ -6126,7 +6139,7 @@ createApp({
                     optionIndex,
                     criteriaId: option && option.criteriaId,
                     points: option && CRITERIA_MAP[option.criteriaId] ? CRITERIA_MAP[option.criteriaId].maxPoints : 0
-                })).filter(item => item.criteriaId && CRITERIA_MAP[item.criteriaId]);
+                })).filter(item => item.criteriaId && CRITERIA_MAP[item.criteriaId] && !selectedCriteria.has(item.criteriaId));
                 const preferredId = preferred.get(act._analysisKey);
                 options.sort((a, b) => {
                     const aSet = new Set(selectedCriteria); aSet.add(a.criteriaId);
@@ -6141,14 +6154,19 @@ createApp({
                 });
 
                 for (const option of options) {
-                    const wasSelected = selectedCriteria.has(option.criteriaId);
                     selectedCriteria.add(option.criteriaId);
                     currentSearchConfig.push(option.optionIndex);
                     const nextCost = addAssignmentCost(cost, act, originalIndex, option.optionIndex, option.criteriaId);
                     dfs(idx + 1, nextCost);
                     currentSearchConfig.pop();
-                    if (!wasSelected && !validAssumedIds.includes(option.criteriaId)) selectedCriteria.delete(option.criteriaId);
+                    selectedCriteria.delete(option.criteriaId);
                 }
+
+                // Có thể bỏ qua một hoạt động nếu mọi tiêu chí của nó đã được dùng;
+                // ưu tiên đổi sang tiêu chí khác hơn là để hoạt động cũ mất phân bổ.
+                currentSearchConfig.push(-1);
+                dfs(idx + 1, addUnassignedCost(cost, act, originalIndex));
+                currentSearchConfig.pop();
             };
 
             dfs(0, emptyCost());
@@ -6242,11 +6260,20 @@ createApp({
                 candidateActivity
             ];
 
-            // Kịch bản 2: chỉ giả định duyệt hoạt động đang tắt có tiêu chí trùng trực tiếp
-            // với lựa chọn của hoạt động mới; không kéo các hoạt động không liên quan vào phân tích.
+            // Kịch bản 2: xét hoạt động đang tắt nếu có tiêu chí trùng hoặc nằm cùng NHÓM
+            // với ít nhất một lựa chọn của hoạt động mới. Cùng nhóm vẫn có thể làm đầy trần nhóm,
+            // dù hai hoạt động sử dụng hai mã tiêu chí khác nhau.
+            const candidateGroupIds = new Set([...candidateCriteriaIds]
+                .map(id => CRITERIA_MAP[id]?.groupId)
+                .filter(Boolean));
             const matchingDisabledActs = analysisActivities.filter((act, index) =>
                 index !== editIndex && act.enabled === false &&
-                (act.options || []).some(option => option && candidateCriteriaIds.has(option.criteriaId))
+                (act.options || []).some(option => {
+                    if (!option || !option.criteriaId) return false;
+                    if (candidateCriteriaIds.has(option.criteriaId)) return true;
+                    const meta = CRITERIA_MAP[option.criteriaId];
+                    return !!meta && candidateGroupIds.has(meta.groupId);
+                })
             );
             const matchedBeforeActs = [...activeBeforeActs, ...matchingDisabledActs];
             const matchedAfterActs = [
@@ -6310,98 +6337,52 @@ createApp({
                 const words = clean.split(/\s+/).filter(Boolean);
                 return words.length > 5 ? words.slice(0, 5).join(' ') + '...' : clean;
             };
-            // Theo vết chuỗi điều chuyển để giải thích vì sao một tiêu chí đang có chủ
-            // không thể được giải phóng mà vẫn giữ nguyên toàn bộ điểm của các hoạt động cũ.
-            const describeReallocationChain = (startOwnerIndex, occupiedCriteriaId, beforeActs, beforeResult, assumedIds) => {
-                if (startOwnerIndex < 0) return '';
-                const visitedActivities = new Set([startOwnerIndex]);
-                const visitedCriteria = new Set([occupiedCriteriaId]);
+            // Giải thích ngắn theo từng tiêu chí: nêu đúng nút thắt trực tiếp,
+            // không trình bày chuỗi điều chuyển dài dòng.
+            const getDecisionExplanation = (afterActs, afterResult, diff, assumedIds) => {
+                const decisionReasons = cleanOptions.map(option => {
+                    const criteriaId = option.criteriaId;
+                    const meta = CRITERIA_MAP[criteriaId];
+                    if (!meta) return { criteriaId, reason: 'Không tìm thấy thông tin tiêu chí trong danh mục.' };
 
-                const walk = (activityIndex, currentCriteriaId, depth = 0) => {
-                    const activity = beforeActs[activityIndex];
-                    if (!activity || depth >= 5) return '';
-                    const alternatives = [...new Set((activity.options || [])
-                        .map(option => option && option.criteriaId)
-                        .filter(id => id && id !== currentCriteriaId && CRITERIA_MAP[id]))];
-                    if (!alternatives.length) return `hoạt động ${activity.name} không có tiêu chí thay thế`;
-
-                    const details = alternatives.map(criteriaId => {
-                        if (assumedIds.includes(criteriaId)) {
-                            return `[${criteriaId}] đã nằm trong các tiêu chí mục tiêu`;
-                        }
-                        const holderIndex = beforeActs.findIndex((other, index) =>
-                            index !== activityIndex &&
-                            getAssignedCriteriaId(other, beforeResult, index) === criteriaId
-                        );
-                        if (holderIndex < 0) {
-                            return `[${criteriaId}] hiện chưa có hoạt động nào sử dụng`;
-                        }
-                        const holder = beforeActs[holderIndex];
-                        if (visitedActivities.has(holderIndex) || visitedCriteria.has(criteriaId)) {
-                            return `[${criteriaId}] lại dẫn về hoạt động ${holder.name}`;
-                        }
-                        visitedActivities.add(holderIndex);
-                        visitedCriteria.add(criteriaId);
-                        const nested = walk(holderIndex, criteriaId, depth + 1);
-                        return `[${criteriaId}] đang do ${holder.name} sử dụng${nested ? `; ${nested}` : ''}`;
-                    });
-                    return `hoạt động ${activity.name} có phương án khác: ${[...new Set(details)].join(' hoặc ')}`;
-                };
-
-                const chain = walk(startOwnerIndex, occupiedCriteriaId);
-                return chain
-                    ? ` Không thể giải phóng tiêu chí này mà vẫn giữ nguyên các tiêu chí đang được tính: ${chain}.`
-                    : '';
-            };
-
-            const getDecisionReason = (beforeActs, beforeResult, newCriteriaId, diff, assumedIds, includeDisabled = false) => {
-                if (diff < 0) return `Phương án mới làm giảm ${Math.abs(diff)}đ điểm trần.`;
-                if (!newCriteriaId) return 'Không tìm được tiêu chí có thể làm tăng điểm trần.';
-
-                const ownerIndex = beforeActs.findIndex((act, index) =>
-                    act._analysisKey !== editedActivityKey &&
-                    getAssignedCriteriaId(act, beforeResult, index) === newCriteriaId
-                );
-                if (ownerIndex >= 0) {
-                    if (includeDisabled && beforeActs[ownerIndex].enabled === false) return '';
-                    return `Tiêu chí [${newCriteriaId}] ${getCriteriaShortName(newCriteriaId)} đã được hoạt động ${beforeActs[ownerIndex].name} sử dụng.`;
-                }
-                if (assumedIds.includes(newCriteriaId)) {
-                    return `Tiêu chí mục tiêu [${newCriteriaId}] ${getCriteriaShortName(newCriteriaId)} đã được tính vào điểm trần.`;
-                }
-
-                const meta = CRITERIA_MAP[newCriteriaId];
-                if (meta) {
                     const category = categories.value.find(item => item.id === meta.catId);
                     const group = category?.groups?.find(item => item.id === meta.groupId);
-                    const groupScore = Number(beforeResult.breakdown?.groups?.[meta.groupId] || 0);
-                    const categoryScore = Number(beforeResult.breakdown?.categories?.[meta.catId] || 0);
-                    if (group && groupScore >= group.maxPoints) {
-                        const activitiesInGroup = beforeActs.filter((act, index) => {
-                            const id = getAssignedCriteriaId(act, beforeResult, index);
-                            return id && CRITERIA_MAP[id]?.groupId === group.id;
-                        }).map(act => act.name).filter(Boolean);
-                        const names = [...new Set(activitiesInGroup)];
-                        const owners = !includeDisabled && names.length ? ` nhờ ${names.join(' và ')}` : '';
-                        return `Nhóm ${shortGroupName(group.name)} đã đạt tối đa ${group.maxPoints}đ${owners}.`;
-                    }
-                    if (category && categoryScore >= category.maxPoints) {
-                        return `${category.name.split(':')[0]} đã đạt tối đa ${category.maxPoints}đ.`;
-                    }
-                }
+                    const categoryScore = Number(afterResult.breakdown?.categories?.[meta.catId] || 0);
+                    const groupScore = Number(afterResult.breakdown?.groups?.[meta.groupId] || 0);
 
-                const duplicateOwners = cleanOptions.map(option => {
-                    const index = beforeActs.findIndex((act, actIndex) =>
-                        act._analysisKey !== editedActivityKey &&
-                        !(includeDisabled && act.enabled === false) &&
-                        getAssignedCriteriaId(act, beforeResult, actIndex) === option.criteriaId
+                    const categoryIsFull = !!category && categoryScore >= Number(category.maxPoints || 0);
+                    const groupIsFull = !!group && groupScore >= Number(group.maxPoints || 0);
+                    const ownerIndex = afterActs.findIndex((act, index) =>
+                        act._analysisKey !== 'new-candidate' &&
+                        getAssignedCriteriaId(act, afterResult, index) === criteriaId
                     );
-                    return index >= 0 ? beforeActs[index].name : '';
-                }).filter(Boolean);
-                if (duplicateOwners.length) {
-                    return `Các tiêu chí phù hợp đã được ${[...new Set(duplicateOwners)].join(', ')} sử dụng.`;
-                }
-                return 'Các tiêu chí đã chọn không làm tăng điểm trần hiện tại.';
+
+                    let reason;
+                    if (categoryIsFull) {
+                        const categoryLabel = String(category.name || '').split(':')[0].trim();
+                        reason = `${categoryLabel} đã đạt tối đa ${categoryScore}/${category.maxPoints}đ.`;
+                    } else if (groupIsFull) {
+                        reason = `Nhóm ${shortGroupName(group.name)} đã đạt tối đa ${groupScore}/${group.maxPoints}đ.`;
+                    } else if (ownerIndex >= 0) {
+                        const ownerName = String(afterActs[ownerIndex].name || 'hoạt động khác').trim();
+                        reason = `Đang được hoạt động ${ownerName} sử dụng; đổi phân bổ cũng không làm tăng tổng điểm.`;
+                    } else if (assumedIds.includes(criteriaId)) {
+                        reason = 'Đã được tính trong danh sách tiêu chí mục tiêu.';
+                    } else if (afterResult.score >= 100) {
+                        reason = 'Điểm trần tổng đã đạt 100/100đ.';
+                    } else {
+                        reason = 'Không tạo thêm điểm trong giới hạn nhóm và mục hiện tại.';
+                    }
+
+                    return { criteriaId, reason };
+                });
+
+                return {
+                    decisionReasons,
+                    decisionConclusion: diff < 0
+                        ? `Phương án này còn làm giảm ${Math.abs(diff)}đ điểm trần.`
+                        : 'Các tiêu chí trên không giúp tăng điểm trần, nên không nên tham gia.'
+                };
             };
 
             const solveScenario = (beforeActs, afterActs, includeDisabled, assumedIds) => {
@@ -6431,49 +6412,6 @@ createApp({
                         }).filter(Boolean)
                     : [];
 
-                // Giải thích riêng TỪNG tiêu chí của hoạt động mới khi không tăng điểm trần.
-                // Một tiêu chí có thể bị trùng hoạt động; tiêu chí khác có thể bị chặn bởi
-                // giới hạn nhóm/mục hoặc đã được tính trong bộ tiêu chí mục tiêu.
-                const candidateOptionReasons = diff <= 0 ? cleanOptions.map(option => {
-                    const criteriaId = option.criteriaId;
-                    const meta = CRITERIA_MAP[criteriaId];
-                    const ownerIndex = beforeActs.findIndex((act, index) =>
-                        act._analysisKey !== editedActivityKey &&
-                        getAssignedCriteriaId(act, beforeResult, index) === criteriaId
-                    );
-
-                    let reason = '';
-                    if (ownerIndex >= 0) {
-                        const owner = beforeActs[ownerIndex];
-                        reason = includeDisabled && owner.enabled === false
-                            ? `đang được giả định duyệt cùng hoạt động ${owner.name}.`
-                            : `đã được duyệt bởi hoạt động ${owner.name}.`;
-                        reason += describeReallocationChain(ownerIndex, criteriaId, beforeActs, beforeResult, assumedIds);
-                    } else if (assumedIds.includes(criteriaId)) {
-                        reason = 'đã được tính trong các tiêu chí mục tiêu.';
-                    } else if (meta) {
-                        const category = categories.value.find(item => item.id === meta.catId);
-                        const group = category?.groups?.find(item => item.id === meta.groupId);
-                        const groupScore = Number(beforeResult.breakdown?.groups?.[meta.groupId] || 0);
-                        const categoryScore = Number(beforeResult.breakdown?.categories?.[meta.catId] || 0);
-
-                        if (group && groupScore >= group.maxPoints) {
-                            reason = `nhóm ${shortGroupName(group.name)} đã đạt tối đa ${group.maxPoints}đ.`;
-                        } else if (category && categoryScore >= category.maxPoints) {
-                            reason = `${category.name.split(':')[0]} đã đạt tối đa ${category.maxPoints}đ.`;
-                        } else if (beforeResult.score >= 100) {
-                            reason = 'tổng điểm trần đã đạt 100đ.';
-                        }
-                    }
-
-                    if (!reason) reason = 'không tạo thêm điểm trần trong phương án phân bổ tối ưu hiện tại.';
-                    return {
-                        criteriaId,
-                        criteriaName: getCriteriaShortName(criteriaId),
-                        reason,
-                        activityKey: ownerIndex >= 0 ? beforeActs[ownerIndex]._analysisKey : ''
-                    };
-                }) : [];
 
                 return {
                     baseScore: beforeResult.score,
@@ -6482,11 +6420,10 @@ createApp({
                     newCriteriaId,
                     newCriteriaMax: getCriteriaMaxPoints(newCriteriaId),
                     categoryDeltas,
-                    candidateOptionReasons,
                     hideAllocationDetails: diff <= 0,
-                    decisionReason: diff <= 0
-                        ? getDecisionReason(beforeActs, beforeResult, newCriteriaId, diff, assumedIds, includeDisabled)
-                        : '',
+                    ...(diff <= 0
+                        ? getDecisionExplanation(afterActs, afterResult, diff, assumedIds)
+                        : { decisionReasons: [], decisionConclusion: '' }),
                     assumedApprovedAssignments,
                     reassignments: diff > 0 ? reassignments : []
                 };
