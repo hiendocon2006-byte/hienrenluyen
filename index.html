@@ -24,7 +24,9 @@
     <!-- Be Vietnam Pro: tối ưu hiển thị tiếng Việt -->
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
-    <style>
+    <style id="sivifal-head-styles">
+/* ===== Preserved CSS layer: base-style ===== */
+
         body { font-family: "Inter", sans-serif; background-color: #f1f5f9; }
         [v-cloak] { display: none !important; }
         /* Fix giao diện trên điện thoại */
@@ -114,23 +116,6 @@ html, body {
                 linear-gradient(135deg, #f8fafc 0%, #f1f5f9 48%, #eef2ff 100%);
             background-attachment: fixed;
         }
-        
-        
-        
-        
-        body::before, body::after {
-            content: "";
-            position: fixed;
-            z-index: -1;
-            width: 22rem;
-            height: 22rem;
-            border-radius: 9999px;
-            filter: blur(70px);
-            opacity: .25;
-            pointer-events: none;
-        }
-        body::before { top: 28%; left: -13rem; background: rgba(99, 102, 241, .22); }
-        body::after { right: -13rem; bottom: 8%; background: rgba(45, 212, 191, .20); }
         .glass-panel {
             position: relative;
             background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.68));
@@ -195,8 +180,10 @@ html, body {
   overscroll-behavior: contain;
 }
 
-</style>
-    <style id="sivifal-aurora-v3">
+
+
+/* ===== Preserved CSS layer: sivifal-aurora-v3 ===== */
+
         /* SiviFal Aurora Glass v3 — tươi sáng, giàu màu sắc nhưng ưu tiên khả năng đọc */
         :root {
             --sf-ink: #18243b;
@@ -219,17 +206,6 @@ html, body {
             line-height: 1.55;
             background-color: #f1f5fc;
             background-attachment: fixed;
-        }
-        body::before, body::after {
-            opacity: .18;
-            filter: blur(78px);
-            animation: sfAuroraDrift 30s ease-in-out infinite alternate;
-        }
-        body::before { background: rgba(99,102,241,.26); }
-        body::after { background: rgba(20,184,166,.20); animation-delay: -13s; }
-        @keyframes sfAuroraDrift {
-            0% { transform: translate3d(0,0,0) scale(1); }
-            100% { transform: translate3d(34px,-22px,0) scale(1.08); }
         }
 
         /* Các bề mặt kính bớt trong suốt: nội dung luôn nổi rõ trên nền */
@@ -489,12 +465,10 @@ html, body {
             #app > button.fixed { right: 12px; bottom: 12px; padding: 10px 13px; font-size: .82rem; }
             #app [role="dialog"] { max-height: 94vh; border-radius: 17px; }
         }
-        @media (prefers-reduced-motion: reduce) {
-            body::before, body::after { animation: none !important; }
-            
-        }
-    </style>
-<style id="sivifal-hust-red-glass-v3">
+    
+
+/* ===== Preserved CSS layer: sivifal-hust-red-glass-v3 ===== */
+
 /* ===== SiviFal HUST Red Glass v3 — visual-only theme layer ===== */
 :root {
   --sf-red-950: #86142a;
@@ -525,19 +499,6 @@ body {
   background-attachment: fixed;
 }
 /* Override the old randomized lavender/mint wallpapers without touching its script. */
-
-body::before, body::after {
-  opacity: .34 !important;
-  filter: blur(88px) !important;
-  pointer-events: none;
-  animation: sfRedGlassDrift 27s ease-in-out infinite alternate;
-}
-body::before { background: radial-gradient(circle, #efa7b2 0%, rgba(239,167,178,0) 70%) !important; }
-body::after { background: radial-gradient(circle, #f7d4d9 0%, rgba(247,212,217,0) 70%) !important; animation-delay: -12s; }
-@keyframes sfRedGlassDrift {
-  from { transform: translate3d(0,0,0) scale(1); }
-  to { transform: translate3d(28px,-18px,0) scale(1.08); }
-}
 @keyframes sfRedGlassShine {
   0% { transform: translateX(-155%) skewX(-22deg); opacity: 0; }
   16% { opacity: .72; }
@@ -847,15 +808,16 @@ header.glass-panel img { filter: drop-shadow(0 5px 8px rgba(80,25,38,.17)); }
   #app [role="dialog"] { border-radius: 19px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after, .dashboard-primary button.glass-action.flex-1[class*="from-blue-600"]::after,
-  .dashboard-primary button.glass-action.flex-1[class*="from-emerald-600"]::after { animation: none !important; }
+  .dashboard-primary button.glass-action.flex-1[class*="from-blue-600"]::after,
+.dashboard-primary button.glass-action.flex-1[class*="from-emerald-600"]::after { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 /* ===== End SiviFal HUST Red Glass v3 ===== */
 
-    </style>
+    
 
-<style id="sivifal-hust-red-glass-visual-tune">
+/* ===== Preserved CSS layer: sivifal-hust-red-glass-visual-tune ===== */
+
 /* Visual-only refinements from the latest UI review. No application logic changed. */
 
 /* Search icon: clear and high contrast instead of fading into the glass field. */
@@ -997,10 +959,10 @@ header.glass-panel img { filter: drop-shadow(0 5px 8px rgba(80,25,38,.17)); }
     min-width: 46px !important;
   }
 }
-</style>
 
 
-<style id="sivifal-search-cleanup-final">
+/* ===== Preserved CSS layer: sivifal-search-cleanup-final ===== */
+
 /* Search icon: visible, crisp, and separate from the text baseline. */
 #app .dashboard-primary div.absolute.inset-y-0.left-0.pl-3 {
   padding-left: 11px !important;
@@ -1133,10 +1095,10 @@ header.glass-panel img { filter: drop-shadow(0 5px 8px rgba(80,25,38,.17)); }
     min-width: 46px !important;
   }
 }
-</style>
 
 
-<style id="sivifal-target-modal-red-glass-polish">
+/* ===== Preserved CSS layer: sivifal-target-modal-red-glass-polish ===== */
+
 /* Target-criteria modal: HUST red/white glass, clear type, no repeated category noise. */
 #app [role="dialog"] {
   color: #17191d !important;
@@ -1361,10 +1323,10 @@ header.glass-panel img { filter: drop-shadow(0 5px 8px rgba(80,25,38,.17)); }
   #app [role="dialog"] .grid > section button > span > span:last-child { font-size: .88rem !important; }
   #app [role="dialog"] #assumed-criteria-search { font-size: .88rem !important; }
 }
-</style>
 
 
-<style id="sivifal-hust-textured-glass-final">
+/* ===== Preserved CSS layer: sivifal-hust-textured-glass-final ===== */
+
 /* ===== HUST Red Glass: textured ambient backdrop + target modal unification ===== */
 :root {
   --hust-red-deep: #681024;
@@ -1387,22 +1349,6 @@ body{
     linear-gradient(135deg, #e7e9ed 0%, #f5f3f4 49%, #eee5e8 100%) !important;
   background-size: 28px 28px, auto, auto, auto, auto, auto !important;
   background-attachment: fixed !important;
-}
-body::before, body::after {
-  z-index: -1 !important;
-  opacity: .52 !important;
-  filter: blur(88px) saturate(125%) !important;
-  pointer-events: none !important;
-}
-body::before {
-  top: 5% !important;
-  left: -11rem !important;
-  background: radial-gradient(circle, rgba(207, 52, 80, .48) 0%, rgba(207, 52, 80, .16) 44%, transparent 72%) !important;
-}
-body::after {
-  right: -12rem !important;
-  bottom: 4% !important;
-  background: radial-gradient(circle, rgba(238, 151, 164, .56) 0%, rgba(238, 151, 164, .16) 48%, transparent 73%) !important;
 }
 
 /* Allow the existing glass cards to reveal the textured background without washing out text. */
@@ -1633,13 +1579,11 @@ body::after {
   #app [role="dialog"] > header { padding: 13px 14px !important; }
   #app [role="dialog"] > header h2 { font-size: 1rem !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  
-}
 /* ===== End HUST Red Glass textured final layer ===== */
-</style>
 
-<style id="sivifal-hust-glass-unified-v4">
+
+/* ===== Preserved CSS layer: sivifal-hust-glass-unified-v4 ===== */
+
 /* ===== HUST Red Glass v4 — textured environment, target modal and analysis result unification ===== */
 :root {
   --hust-v4-red-deep: #681024;
@@ -1664,30 +1608,6 @@ body{
     linear-gradient(135deg, #e3e5e9 0%, #f3eff1 48%, #ece2e6 100%) !important;
   background-size: 28px 28px, auto, auto, auto, auto, auto !important;
   background-attachment: fixed !important;
-}
-body::before, body::after {
-  z-index: 0 !important;
-  pointer-events: none !important;
-  width: 27rem !important;
-  height: 27rem !important;
-  opacity: .64 !important;
-  filter: blur(82px) saturate(140%) !important;
-  animation: hustV4Ambient 24s ease-in-out infinite alternate !important;
-}
-body::before {
-  top: 4% !important;
-  left: -13rem !important;
-  background: radial-gradient(circle, rgba(190,34,62,.50), rgba(190,34,62,.16) 48%, transparent 73%) !important;
-}
-body::after {
-  right: -14rem !important;
-  bottom: 1% !important;
-  background: radial-gradient(circle, rgba(238,144,160,.60), rgba(238,144,160,.16) 49%, transparent 74%) !important;
-  animation-delay: -11s !important;
-}
-@keyframes hustV4Ambient {
-  0% { transform: translate3d(0,0,0) scale(1); }
-  100% { transform: translate3d(22px,-26px,0) scale(1.10); }
 }
 #app { position: relative; z-index: 1; }
 
@@ -1988,14 +1908,11 @@ header.glass-panel {
   #app .dashboard-primary > section.app-card > .mt-6.pt-5.border-t.border-slate-200.space-y-3 { padding: .8rem !important; border-radius: 17px !important; }
   #app .dashboard-primary > section.app-card > .mt-6.pt-5.border-t.border-slate-200.space-y-3 > div.rounded-xl.border-2 { padding: .85rem !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  
-}
 /* ===== End HUST Red Glass v4 ===== */
-</style>
 
 
-<style id="sivifal-radical-liquid-cards-v6">
+/* ===== Preserved CSS layer: sivifal-radical-liquid-cards-v6 ===== */
+
 /* ==========================================================================
    RADICAL REDESIGN: SPATIAL FLOATING LIQUID GLASS TILES (iOS 26 / visionOS)
    Zero logic/DOM changes — pure visual & architectural card transformation
@@ -2279,10 +2196,10 @@ header.glass-panel {
   );
   mix-blend-mode: soft-light;
 }
-</style>
 
 
-<style id="sivifal-luxury-liquid-glass-v7">
+/* ===== Preserved CSS layer: sivifal-luxury-liquid-glass-v7 ===== */
+
 /* ==========================================================================
    LUXURY LIQUID GLASS v7 — Refined, Luminous, High-Contrast & True Glass
    Fixes dark-on-dark modal header, softens heavy maroon blocks into airy
@@ -2509,10 +2426,10 @@ body{
     inset 0 2px 1.5px rgba(255, 255, 255, 0.55),
     inset 0 -2px 4px rgba(136, 19, 55, 0.25) !important;
 }
-</style>
 
 
-<style id="sivifal-liquid-glass-v8-motion-and-studio">
+/* ===== Preserved CSS layer: sivifal-liquid-glass-v8-motion-and-studio ===== */
+
 :root {
   --lg-alpha: 0.56;
   --lg-alpha-card: 0.62;
@@ -2530,92 +2447,6 @@ body{
     radial-gradient(at 50% 85%, rgba(190, 18, 60, 0.12) 0px, transparent 55%),
     linear-gradient(135deg, #f8fafc 0%, #eef2f7 48%, #f9ecef 100%) !important;
   background-attachment: fixed !important;
-}
-
-#lg-animated-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: var(--lg-orb-opacity);
-  transition: opacity 0.4s ease;
-}
-
-.lg-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(78px);
-  will-change: transform;
-}
-
-.lg-orb-1 {
-  width: 44vw;
-  height: 44vw;
-  max-width: 640px;
-  max-height: 640px;
-  top: -10%;
-  left: -6%;
-  background: radial-gradient(circle, rgba(225, 29, 72, 0.36) 0%, rgba(244, 63, 94, 0.12) 55%, transparent 75%);
-  animation: lgFloat1 var(--lg-speed) ease-in-out infinite alternate;
-}
-
-.lg-orb-2 {
-  width: 48vw;
-  height: 48vw;
-  max-width: 700px;
-  max-height: 700px;
-  top: 12%;
-  right: -10%;
-  background: radial-gradient(circle, rgba(251, 113, 133, 0.42) 0%, rgba(253, 164, 175, 0.16) 55%, transparent 75%);
-  animation: lgFloat2 calc(var(--lg-speed) * 1.25) ease-in-out infinite alternate;
-}
-
-.lg-orb-3 {
-  width: 42vw;
-  height: 42vw;
-  max-width: 600px;
-  max-height: 600px;
-  bottom: -12%;
-  left: 18%;
-  background: radial-gradient(circle, rgba(196, 181, 253, 0.34) 0%, rgba(165, 180, 252, 0.12) 55%, transparent 75%);
-  animation: lgFloat3 calc(var(--lg-speed) * 1.4) ease-in-out infinite alternate;
-}
-
-.lg-orb-4 {
-  width: 36vw;
-  height: 36vw;
-  max-width: 520px;
-  max-height: 520px;
-  bottom: 10%;
-  right: 12%;
-  background: radial-gradient(circle, rgba(159, 18, 57, 0.28) 0%, rgba(225, 29, 72, 0.10) 55%, transparent 75%);
-  animation: lgFloat4 calc(var(--lg-speed) * 1.1) ease-in-out infinite alternate;
-}
-
-@keyframes lgFloat1 {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(10vw, 8vh, 0) scale(1.12); }
-  100% { transform: translate3d(4vw, 18vh, 0) scale(0.95); }
-}
-@keyframes lgFloat2 {
-  0%   { transform: translate3d(0, 0, 0) scale(1.05); }
-  50%  { transform: translate3d(-12vw, 12vh, 0) scale(0.92); }
-  100% { transform: translate3d(-5vw, 24vh, 0) scale(1.1); }
-}
-@keyframes lgFloat3 {
-  0%   { transform: translate3d(0, 0, 0) scale(0.95); }
-  50%  { transform: translate3d(14vw, -12vh, 0) scale(1.14); }
-  100% { transform: translate3d(22vw, -5vh, 0) scale(1); }
-}
-@keyframes lgFloat4 {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(-10vw, -14vh, 0) scale(1.1); }
-  100% { transform: translate3d(-16vw, -4vh, 0) scale(0.94); }
-}
-
-#lg-animated-backdrop.lg-paused .lg-orb {
-  animation-play-state: paused !important;
 }
 
 /* 2. Dynamic Glass Transparency & Blur driven by user slider controls */
@@ -2845,10 +2676,10 @@ header.glass-panel,
     padding: 12px;
   }
 }
-</style>
 
 
-<style id="sivifal-final-ui-fixes-2026-11">
+/* ===== Preserved CSS layer: sivifal-final-ui-fixes-2026-11 ===== */
+
 /* --------------------------------------------------------------------------
    Final interaction fixes: target criteria modal, criterion autocomplete,
    and the Liquid Glass control placed beside the score capsule.
@@ -3085,10 +2916,10 @@ header.glass-panel { overflow: visible !important; }
   
   header.glass-panel { border-radius: 20px !important; }
 }
-</style>
 
 
-<style id="sivifal-final-polish-2026-11-17">
+/* ===== Preserved CSS layer: sivifal-final-polish-2026-11-17 ===== */
+
 /* Remove the visible dotted / diagonal pattern from the ambient page background.
    Keep the soft red and pearl gradients so the glass surfaces still have depth. */
 body{
@@ -3214,10 +3045,10 @@ body{
   
   
 }
-</style>
 
 
-<style id="sivifal-clarity-aurora-refresh-v3">
+/* ===== Preserved CSS layer: sivifal-clarity-aurora-refresh-v3 ===== */
+
 /* A clean, monochromatic periwinkle atmosphere: no dotted/diagonal textures. */
 :root {
   --lg-aurora-ink: #202b4a;
@@ -3244,7 +3075,6 @@ body::before,
 body::after {
   content: none !important;
   display: none !important;
-  background-image: none !important;
   animation: none !important;
 }
 #app::before,
@@ -3264,70 +3094,6 @@ body::after {
 }
 
 /* Smooth animated aurora in one coordinated blue-violet color family. */
-#lg-animated-backdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-  overflow: hidden !important;
-  opacity: .78 !important;
-  background: transparent !important;
-}
-#lg-animated-backdrop::before,
-#lg-animated-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: -22%;
-  pointer-events: none;
-  border-radius: 50%;
-  filter: blur(82px);
-  will-change: transform, opacity;
-}
-#lg-animated-backdrop::before {
-  background:
-    radial-gradient(ellipse at 18% 34%, rgba(129, 140, 248, .17), transparent 38%),
-    radial-gradient(ellipse at 76% 38%, rgba(165, 180, 252, .18), transparent 42%),
-    radial-gradient(ellipse at 54% 82%, rgba(99, 102, 241, .11), transparent 38%);
-  animation: lgAuroraDriftA 34s ease-in-out infinite alternate;
-}
-#lg-animated-backdrop::after {
-  background:
-    radial-gradient(ellipse at 72% 22%, rgba(147, 163, 245, .13), transparent 42%),
-    radial-gradient(ellipse at 28% 76%, rgba(191, 202, 255, .16), transparent 40%);
-  animation: lgAuroraDriftB 42s ease-in-out infinite alternate;
-}
-.lg-orb-1 {
-  background: radial-gradient(circle, rgba(129, 140, 248, .27) 0%, rgba(129, 140, 248, .09) 55%, transparent 76%) !important;
-  filter: blur(96px) !important;
-}
-.lg-orb-2 {
-  background: radial-gradient(circle, rgba(165, 180, 252, .31) 0%, rgba(165, 180, 252, .10) 56%, transparent 76%) !important;
-  filter: blur(104px) !important;
-}
-.lg-orb-3 {
-  background: radial-gradient(circle, rgba(199, 210, 254, .34) 0%, rgba(165, 180, 252, .10) 56%, transparent 76%) !important;
-  filter: blur(100px) !important;
-}
-.lg-orb-4 {
-  background: radial-gradient(circle, rgba(99, 102, 241, .19) 0%, rgba(129, 140, 248, .07) 56%, transparent 76%) !important;
-  filter: blur(100px) !important;
-}
-@keyframes lgAuroraDriftA {
-  0% { transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1); }
-  50% { transform: translate3d(3%, 2%, 0) rotate(7deg) scale(1.06); }
-  100% { transform: translate3d(1%, -3%, 0) rotate(-5deg) scale(1.02); }
-}
-@keyframes lgAuroraDriftB {
-  0% { transform: translate3d(2%, 1%, 0) rotate(0deg) scale(1.02); }
-  50% { transform: translate3d(-3%, -2%, 0) rotate(-8deg) scale(1.08); }
-  100% { transform: translate3d(2%, 3%, 0) rotate(5deg) scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #lg-animated-backdrop::before,
-  #lg-animated-backdrop::after,
-  #lg-animated-backdrop .lg-orb { animation: none !important; }
-}
 
 /* Stronger count badge: clear white pill on the modal title strip. */
 #app .assumed-criteria-dialog > header h2 > span {
@@ -3403,10 +3169,10 @@ header.glass-panel .flex.gap-2 { position: relative !important; align-items: cen
   #lg-studio-toggle span { display: inline !important; }
   
 }
-</style>
 
 
-<style id="sivifal-v4-vibrant-aurora-finish">
+/* ===== Preserved CSS layer: sivifal-v4-vibrant-aurora-finish ===== */
+
 /* ===== V4: richer, faster, multi-colour aurora for Liquid Glass ===== */
 :root {
   --lg-v4-ink: #26334f;
@@ -3442,137 +3208,8 @@ html, body{
   display: none !important;
   background-image: none !important;
 }
-
-
-#lg-animated-backdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
-  opacity: .96 !important;
-  isolation: isolate !important;
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.10), transparent 64%) !important;
-}
-#lg-animated-backdrop::before,
-#lg-animated-backdrop::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  pointer-events: none !important;
-  inset: -42% -32% !important;
-  border-radius: 48% !important;
-  transform-origin: 50% 50% !important;
-  will-change: transform, background-position !important;
-}
 /* Rotating colour spectrum: cyan, cobalt, violet, rose and warm amber. */
-#lg-animated-backdrop::before {
-  background:
-    conic-gradient(from 20deg at 50% 50%,
-      rgba(34,211,238,.25) 0deg,
-      rgba(59,130,246,.24) 58deg,
-      rgba(139,92,246,.25) 118deg,
-      rgba(244,114,182,.22) 183deg,
-      rgba(251,146,60,.20) 245deg,
-      rgba(52,211,153,.22) 305deg,
-      rgba(34,211,238,.25) 360deg) !important;
-  filter: blur(54px) saturate(155%) !important;
-  opacity: .95 !important;
-  animation: lgV4SpectrumSpin 15s linear infinite !important;
-}
 /* Broad flowing ribbons add visible movement without any dot texture. */
-#lg-animated-backdrop::after {
-  background:
-    linear-gradient(118deg,
-      transparent 8%,
-      rgba(34,211,238,.22) 22%,
-      rgba(99,102,241,.20) 34%,
-      transparent 46%,
-      rgba(244,114,182,.19) 59%,
-      rgba(251,146,60,.16) 72%,
-      transparent 86%) !important;
-  filter: blur(38px) saturate(170%) !important;
-  opacity: .9 !important;
-  animation: lgV4RibbonFlow 9s ease-in-out infinite alternate !important;
-}
-
-#lg-animated-backdrop .lg-orb {
-  position: absolute !important;
-  display: block !important;
-  border-radius: 50% !important;
-  mix-blend-mode: multiply !important;
-  will-change: transform !important;
-  filter: blur(68px) saturate(165%) !important;
-  opacity: .92 !important;
-}
-#lg-animated-backdrop .lg-orb-1 {
-  width: 43vw !important; height: 43vw !important;
-  min-width: 300px !important; min-height: 300px !important;
-  max-width: 680px !important; max-height: 680px !important;
-  left: -8% !important; top: -12% !important;
-  background: radial-gradient(circle, rgba(34,211,238,.58) 0%, rgba(45,212,191,.26) 43%, transparent 73%) !important;
-  animation: lgV4OrbA var(--lg-speed, 10s) cubic-bezier(.45,0,.35,1) infinite alternate !important;
-}
-#lg-animated-backdrop .lg-orb-2 {
-  width: 48vw !important; height: 48vw !important;
-  min-width: 330px !important; min-height: 330px !important;
-  max-width: 720px !important; max-height: 720px !important;
-  right: -11% !important; top: 2% !important;
-  background: radial-gradient(circle, rgba(167,139,250,.58) 0%, rgba(192,132,252,.25) 45%, transparent 74%) !important;
-  animation: lgV4OrbB calc(var(--lg-speed, 10s) * 1.12) ease-in-out infinite alternate !important;
-}
-#lg-animated-backdrop .lg-orb-3 {
-  width: 40vw !important; height: 40vw !important;
-  min-width: 300px !important; min-height: 300px !important;
-  max-width: 620px !important; max-height: 620px !important;
-  left: 25% !important; bottom: -20% !important;
-  background: radial-gradient(circle, rgba(244,114,182,.48) 0%, rgba(251,146,60,.22) 48%, transparent 74%) !important;
-  animation: lgV4OrbC calc(var(--lg-speed, 10s) * 1.24) ease-in-out infinite alternate !important;
-}
-#lg-animated-backdrop .lg-orb-4 {
-  width: 34vw !important; height: 34vw !important;
-  min-width: 260px !important; min-height: 260px !important;
-  max-width: 540px !important; max-height: 540px !important;
-  right: 22% !important; top: 35% !important;
-  background: radial-gradient(circle, rgba(251,191,36,.37) 0%, rgba(52,211,153,.22) 48%, transparent 74%) !important;
-  animation: lgV4OrbD calc(var(--lg-speed, 10s) * .92) ease-in-out infinite alternate !important;
-}
-
-@keyframes lgV4SpectrumSpin {
-  0% { transform: rotate(0deg) scale(1.02); }
-  100% { transform: rotate(360deg) scale(1.02); }
-}
-@keyframes lgV4RibbonFlow {
-  0% { transform: translate3d(-7%, -4%, 0) rotate(-8deg) scale(1); }
-  50% { transform: translate3d(4%, 3%, 0) rotate(3deg) scale(1.08); }
-  100% { transform: translate3d(9%, -2%, 0) rotate(10deg) scale(1.02); }
-}
-@keyframes lgV4OrbA {
-  0% { transform: translate3d(0,0,0) scale(.92); }
-  50% { transform: translate3d(16vw,13vh,0) scale(1.18); }
-  100% { transform: translate3d(28vw,3vh,0) scale(1.02); }
-}
-@keyframes lgV4OrbB {
-  0% { transform: translate3d(0,0,0) scale(1); }
-  50% { transform: translate3d(-15vw,15vh,0) scale(.9); }
-  100% { transform: translate3d(-24vw,28vh,0) scale(1.16); }
-}
-@keyframes lgV4OrbC {
-  0% { transform: translate3d(0,0,0) scale(.94); }
-  50% { transform: translate3d(11vw,-13vh,0) scale(1.18); }
-  100% { transform: translate3d(-12vw,-8vh,0) scale(1.04); }
-}
-@keyframes lgV4OrbD {
-  0% { transform: translate3d(0,0,0) scale(1.08); }
-  50% { transform: translate3d(-13vw,10vh,0) scale(.88); }
-  100% { transform: translate3d(13vw,-12vh,0) scale(1.2); }
-}
-#lg-animated-backdrop.lg-paused::before,
-#lg-animated-backdrop.lg-paused::after,
-#lg-animated-backdrop.lg-paused .lg-orb {
-  animation-play-state: paused !important;
-}
 
 /* Crisp white counters on the modal title and both list headers. */
 #app .assumed-criteria-dialog[role="dialog"] > header h2 > span,
@@ -3610,20 +3247,13 @@ html, body{
 }
 
 @media (max-width: 640px) {
-  #lg-animated-backdrop .lg-orb { filter: blur(52px) saturate(160%) !important; }
-  #lg-animated-backdrop::before { filter: blur(44px) saturate(150%) !important; }
-  #lg-animated-backdrop::after { filter: blur(30px) saturate(165%) !important; }
   #app .assumed-criteria-dialog[role="dialog"] { border-radius: 17px !important; }
   #app .assumed-criteria-dialog[role="dialog"] > header { border-radius: 16px 16px 0 0 !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  
-}
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-hust-red-geometry-analysis-v5 ===== */
 
-<style id="sivifal-hust-red-geometry-analysis-v5">
 /* ===== HUST Red Glass v5: defined colour geometry + unified analysis cards ===== */
 :root {
   --hust-v5-burgundy: #85152f;
@@ -3652,138 +3282,12 @@ html, body{
 }
 
 /* Replace the former soft, blurry colour haze with moving, defined shapes. */
-#lg-animated-backdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
-  opacity: .92 !important;
-  isolation: isolate !important;
-  background: transparent !important;
-}
-#lg-animated-backdrop::before,
-#lg-animated-backdrop::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  pointer-events: none !important;
-  inset: auto !important;
-  filter: none !important;
-  border-radius: 0 !important;
-  will-change: transform !important;
-}
 /* Broad ruby/coral ribbon crossing the upper-left field. */
-#lg-animated-backdrop::before {
-  left: -8% !important;
-  top: 5% !important;
-  width: 67vw !important;
-  height: 33vh !important;
-  clip-path: polygon(0 8%, 92% 0, 100% 24%, 17% 100%, 0 78%) !important;
-  background: linear-gradient(112deg,
-    rgba(132, 18, 47, .62) 0%,
-    rgba(190, 35, 67, .55) 42%,
-    rgba(239, 112, 105, .42) 72%,
-    rgba(255, 178, 127, .34) 100%) !important;
-  box-shadow: none !important;
-  opacity: .74 !important;
-  animation: hustV5RibbonA var(--lg-speed, 10s) ease-in-out infinite alternate !important;
-}
 /* Secondary diagonal band mixes plum, rose and a restrained amber accent. */
-#lg-animated-backdrop::after {
-  right: -9% !important;
-  bottom: 2% !important;
-  width: 64vw !important;
-  height: 35vh !important;
-  clip-path: polygon(18% 0, 100% 16%, 91% 100%, 0 82%) !important;
-  background: linear-gradient(118deg,
-    rgba(112, 38, 87, .38) 0%,
-    rgba(191, 62, 102, .43) 38%,
-    rgba(237, 126, 91, .40) 70%,
-    rgba(231, 171, 87, .31) 100%) !important;
-  opacity: .72 !important;
-  animation: hustV5RibbonB var(--lg-speed, 10s) ease-in-out infinite alternate !important;
-}
-
-#lg-animated-backdrop .lg-orb {
-  position: absolute !important;
-  display: block !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
-  border: 1px solid rgba(255,255,255,.52) !important;
-  box-shadow: 0 12px 28px rgba(97, 20, 47, .10) !important;
-  opacity: .58 !important;
-  will-change: transform !important;
-}
 /* Ruby polygon */
-#lg-animated-backdrop .lg-orb-1 {
-  left: -7% !important; top: 26% !important; right: auto !important; bottom: auto !important;
-  width: 39vw !important; height: 46vh !important;
-  min-width: 260px !important; min-height: 260px !important;
-  max-width: 580px !important; max-height: 520px !important;
-  clip-path: polygon(4% 0, 100% 13%, 83% 100%, 0 75%) !important;
-  border-radius: 0 !important;
-  background: linear-gradient(145deg, rgba(126, 17, 45, .82), rgba(196, 39, 68, .72) 54%, rgba(235, 105, 105, .62)) !important;
-  animation: hustV5ShapeA var(--lg-speed, 10s) ease-in-out infinite alternate !important;
-}
 /* Coral / amber polygon */
-#lg-animated-backdrop .lg-orb-2 {
-  right: -8% !important; top: 10% !important; left: auto !important; bottom: auto !important;
-  width: 38vw !important; height: 45vh !important;
-  min-width: 260px !important; min-height: 260px !important;
-  max-width: 570px !important; max-height: 510px !important;
-  clip-path: polygon(28% 0, 100% 10%, 87% 100%, 0 82%, 10% 38%) !important;
-  border-radius: 0 !important;
-  background: linear-gradient(145deg, rgba(231, 91, 91, .75), rgba(241, 137, 91, .70) 58%, rgba(247, 184, 105, .58)) !important;
-  animation: hustV5ShapeB var(--lg-speed, 10s) ease-in-out infinite alternate !important;
-}
 /* Violet-blue faceted plane */
-#lg-animated-backdrop .lg-orb-3 {
-  left: 31% !important; bottom: -27% !important; right: auto !important; top: auto !important;
-  width: 39vw !important; height: 42vh !important;
-  min-width: 260px !important; min-height: 230px !important;
-  max-width: 580px !important; max-height: 460px !important;
-  clip-path: polygon(0 21%, 57% 0, 100% 37%, 73% 100%, 14% 84%) !important;
-  border-radius: 0 !important;
-  background: linear-gradient(130deg, rgba(101, 71, 145, .48), rgba(104, 119, 197, .54) 56%, rgba(185, 112, 158, .42)) !important;
-  animation: hustV5ShapeC var(--lg-speed, 10s) ease-in-out infinite alternate !important;
-}
 /* Teal accent: adds contrast without competing with the ruby identity. */
-#lg-animated-backdrop .lg-orb-4 {
-  right: 24% !important; bottom: 5% !important; left: auto !important; top: auto !important;
-  width: 23vw !important; height: 30vh !important;
-  min-width: 180px !important; min-height: 190px !important;
-  max-width: 350px !important; max-height: 340px !important;
-  clip-path: polygon(18% 0, 100% 22%, 78% 100%, 0 73%) !important;
-  border-radius: 0 !important;
-  background: linear-gradient(145deg, rgba(29, 145, 137, .47), rgba(65, 170, 185, .43) 58%, rgba(129, 184, 195, .35)) !important;
-  animation: hustV5ShapeD var(--lg-speed, 10s) ease-in-out infinite alternate !important;
-}
-
-@keyframes hustV5RibbonA {
-  from { transform: translate3d(-1vw, -1vh, 0) rotate(-2deg); }
-  to { transform: translate3d(5vw, 3vh, 0) rotate(3deg); }
-}
-@keyframes hustV5RibbonB {
-  from { transform: translate3d(2vw, 2vh, 0) rotate(2deg); }
-  to { transform: translate3d(-5vw, -3vh, 0) rotate(-3deg); }
-}
-@keyframes hustV5ShapeA {
-  from { transform: translate3d(0, 0, 0) rotate(-5deg); }
-  to { transform: translate3d(7vw, -3vh, 0) rotate(3deg); }
-}
-@keyframes hustV5ShapeB {
-  from { transform: translate3d(0, 0, 0) rotate(4deg); }
-  to { transform: translate3d(-6vw, 5vh, 0) rotate(-4deg); }
-}
-@keyframes hustV5ShapeC {
-  from { transform: translate3d(0, 0, 0) rotate(-3deg); }
-  to { transform: translate3d(5vw, -6vh, 0) rotate(5deg); }
-}
-@keyframes hustV5ShapeD {
-  from { transform: translate3d(0, 0, 0) rotate(4deg); }
-  to { transform: translate3d(-4vw, -5vh, 0) rotate(-5deg); }
-}
 
 
 /* Score capsule: same medium corner radius as dashboard cards, not a full pill. */
@@ -3903,12 +3407,6 @@ header.glass-panel .score-capsule {
   color: #292127 !important;
   font-weight: 750 !important;
 }
-
-@media (max-width: 900px) {
-  #lg-animated-backdrop .lg-orb-1 { left: -18% !important; }
-  #lg-animated-backdrop .lg-orb-2 { right: -18% !important; }
-  #lg-animated-backdrop .lg-orb-3 { left: 18% !important; }
-}
 @media (max-width: 640px) {
   html, body{
     background-image:
@@ -3917,23 +3415,15 @@ header.glass-panel .score-capsule {
       radial-gradient(ellipse 36% 32% at 98% 90%, rgba(226,91,100,.13) 0 58%, transparent 59%),
       linear-gradient(145deg, #fbf0f1, #f3e7eb 58%, #f5edf0) !important;
   }
-  #lg-animated-backdrop .lg-orb { opacity: .35 !important; }
-  #lg-animated-backdrop .lg-orb-1,
-  #lg-animated-backdrop .lg-orb-2 { min-width: 210px !important; min-height: 220px !important; }
-  #lg-animated-backdrop .lg-orb-3 { left: 12% !important; }
-  #lg-animated-backdrop .lg-orb-4 { right: 8% !important; }
   header.glass-panel .score-capsule { border-radius: 17px !important; padding: 8px 12px !important; }
   #app .dashboard-primary > section.app-card > .mt-6.pt-5.border-t.border-slate-200.space-y-3 { padding: 11px !important; border-radius: 16px !important; }
   #app .dashboard-primary > section.app-card > .mt-6.pt-5.border-t.border-slate-200.space-y-3 > div.rounded-xl.border-2 { padding: 11px !important; border-radius: 14px !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  
-}
 /* ===== End HUST Red Glass v5 ===== */
-</style>
 
 
-<style id="sivifal-analysis-clear-outcomes-v7">
+/* ===== Preserved CSS layer: sivifal-analysis-clear-outcomes-v7 ===== */
+
 /* Clear semantic contrast: green means worthwhile, amber means no ceiling gain. */
 #app .analysis-scenario {
   border-radius: 17px !important;
@@ -4062,11 +3552,10 @@ header.glass-panel .score-capsule {
   #app .analysis-scenario-title { padding: 8px 10px !important; }
   #app .analysis-decision-banner { padding: 10px !important; }
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-analysis-full-card-contrast-v8 ===== */
 
-<style id="sivifal-analysis-full-card-contrast-v8">
 /* Strong, unmistakable full-card distinction: green = worthwhile, amber = no gain. */
 #app .analysis-scenario-positive {
   position: relative !important;
@@ -4184,11 +3673,10 @@ header.glass-panel .score-capsule {
   #app .analysis-scenario-positive::before,
   #app .analysis-scenario-negative::before { top:10px; bottom:10px; width:4px; }
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-analysis-state-colours-v10 ===== */
 
-<style id="sivifal-analysis-state-colours-v10">
 /* V10: make the first search result opaque enough to hide the form text behind it. */
 #app .search-dropdown > div:first-child {
   position: relative !important;
@@ -4358,10 +3846,10 @@ header.glass-panel .score-capsule {
 @media (prefers-reduced-motion: reduce) {
   #app .search-dropdown > div { animation: none !important; }
 }
-</style>
 
 
-<style id="sivifal-analysis-detail-cascade-fix-v10">
+/* ===== Preserved CSS layer: sivifal-analysis-detail-cascade-fix-v10 ===== */
+
 /* Beat the legacy dashboard-wide red rules for every reallocation detail row. */
 #app .dashboard-primary > section.app-card > .mt-6.pt-5.border-t.border-slate-200.space-y-3
   > div.analysis-scenario.analysis-scenario-positive div.rounded-lg.border.border-slate-200 {
@@ -4397,11 +3885,10 @@ header.glass-panel .score-capsule {
   background: linear-gradient(140deg, rgba(255,225,150,.98), rgba(255,242,199,.96)) !important;
   color: #674908 !important;
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-score-rank-and-analysis-balance-v12 ===== */
 
-<style id="sivifal-score-rank-and-analysis-balance-v12">
 /* SCORE RANK BADGE — five distinct, semantic levels. */
 #app header.glass-panel .score-capsule > span.whitespace-nowrap {
   display: inline-flex !important;
@@ -4588,11 +4075,10 @@ header.glass-panel .score-capsule {
   #app .analysis-scenario-negative { padding:12px !important; }
   #app .score-capsule > span.whitespace-nowrap { font-size:11px !important; padding:5px 8px !important; }
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-analysis-inner-surface-specificity-fix-v12 ===== */
 
-<style id="sivifal-analysis-inner-surface-specificity-fix-v12">
 /* Match the legacy cascade specificity so these softer inner surfaces actually win. */
 #app .dashboard-primary > section.app-card > .mt-6.pt-5.border-t.border-slate-200.space-y-3
   > div.analysis-scenario.analysis-scenario-positive > .space-y-2 > .analysis-scenario-title.text-sm.font-bold.text-slate-700 {
@@ -4689,10 +4175,10 @@ header.glass-panel .score-capsule {
   border:1px solid rgba(39,145,91,.24) !important;
   color:#176444 !important;
 }
-</style>
 
 
-<style id="sivifal-crimson-fluid-wallpaper-v17">
+/* ===== Preserved CSS layer: sivifal-crimson-fluid-wallpaper-v17 ===== */
+
 /* Crimson & Rose Fluid Wallpaper — adapted from the supplied background file. */
 :root {
   --bg-base: #fff8fa;
@@ -4751,6 +4237,7 @@ body::before, body::after {
 @media (prefers-reduced-motion: reduce) {
   #lg-fluid-canvas { opacity: 1 !important; }
 }
+
 </style>
 
 </head>
@@ -6518,10 +6005,8 @@ createApp({
             return words.length > 5 ? words.slice(0, 5).join(' ') + '...' : fullName;
         };
         const getActivityCriterionLabel = (id) => {
-            const fullName = getCriteriaName(id).trim();
-            const words = fullName.split(/\s+/).filter(Boolean);
-            // Không rút gọn quá sớm: nếu cần dấu ..., luôn giữ ít nhất 18 từ.
-            return words.length > 18 ? words.slice(0, 18).join(' ') + '…' : fullName;
+            // Trả về tên đầy đủ; CSS tự rút gọn theo chiều rộng thực tế của thẻ.
+            return getCriteriaName(id).trim();
         };
         const isActivityCriterionApproved = (item, optionIndex) => {
             if (!item || !item.act || item.act.enabled === false) return false;
@@ -7193,7 +6678,9 @@ document.addEventListener('pointerout', (e) => {
 
 
 
-<style id="sivifal-v6-search-dropdown-and-liquid-scene">
+<style id="sivifal-ui-styles">
+/* ===== Preserved CSS layer: sivifal-v6-search-dropdown-and-liquid-scene ===== */
+
 /* ===== V6: animated search dropdown + elegant multi-shape liquid-glass scene ===== */
 :root {
   --lg-speed: 7s;
@@ -7218,218 +6705,16 @@ html, body{
 }
 
 /* Replace the old rigid polygons with flowing translucent petals, glass loops and satin ribbons. */
-#lg-animated-backdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-  overflow: hidden !important;
-  isolation: isolate !important;
-  pointer-events: none !important;
-  opacity: .98 !important;
-  background: transparent !important;
-}
-#lg-animated-backdrop::before,
-#lg-animated-backdrop::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  pointer-events: none !important;
-  filter: none !important;
-  will-change: transform !important;
-}
 /* A large curved ruby ribbon with a pearl highlight. */
-#lg-animated-backdrop::before {
-  width: 72vw !important;
-  height: 30vh !important;
-  left: -15vw !important;
-  top: 7vh !important;
-  border-radius: 58% 42% 68% 32% / 56% 40% 60% 44% !important;
-  transform: rotate(-17deg);
-  background: linear-gradient(108deg,
-    rgba(129,17,48,.38) 0%,
-    rgba(196,34,74,.34) 30%,
-    rgba(245,111,123,.28) 58%,
-    rgba(255,194,143,.20) 82%,
-    rgba(255,255,255,.10) 100%) !important;
-  border: 1px solid rgba(255,255,255,.48) !important;
-  box-shadow: 0 25px 65px rgba(127,22,53,.10), inset 0 3px 8px rgba(255,255,255,.35) !important;
-  animation: lgV6SilkRibbonA calc(var(--lg-speed, 7s) * 1.02) cubic-bezier(.45,0,.35,1) infinite alternate !important;
-}
 /* A sweeping multicolour curved ribbon across the lower-right background. */
-#lg-animated-backdrop::after {
-  width: 78vw !important;
-  height: 34vh !important;
-  right: -18vw !important;
-  bottom: 0 !important;
-  border-radius: 42% 58% 35% 65% / 48% 62% 38% 52% !important;
-  transform: rotate(15deg);
-  background: linear-gradient(112deg,
-    rgba(119,71,151,.22) 0%,
-    rgba(191,64,113,.30) 26%,
-    rgba(245,128,103,.30) 54%,
-    rgba(255,194,104,.27) 76%,
-    rgba(84,176,184,.20) 100%) !important;
-  border: 1px solid rgba(255,255,255,.54) !important;
-  box-shadow: 0 28px 72px rgba(101,42,102,.10), inset 0 3px 9px rgba(255,255,255,.36) !important;
-  animation: lgV6SilkRibbonB calc(var(--lg-speed, 7s) * 1.18) ease-in-out infinite alternate !important;
-}
-
-#lg-animated-backdrop .lg-orb {
-  position: absolute !important;
-  display: block !important;
-  border: 1px solid rgba(255,255,255,.64) !important;
-  filter: blur(.2px) saturate(145%) !important;
-  mix-blend-mode: normal !important;
-  opacity: .56 !important;
-  box-shadow: 0 16px 38px rgba(84,31,59,.10), inset 0 2px 4px rgba(255,255,255,.58) !important;
-  backdrop-filter: blur(7px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(7px) saturate(150%) !important;
-  will-change: transform !important;
-}
 /* Ruby petal */
-#lg-animated-backdrop .lg-orb-1 {
-  width: 30vw !important; height: 23vh !important;
-  min-width: 230px !important; min-height: 150px !important;
-  max-width: 470px !important; max-height: 250px !important;
-  left: -5% !important; top: 34% !important; right: auto !important; bottom: auto !important;
-  border-radius: 72% 28% 62% 38% / 48% 45% 55% 52% !important;
-  background: linear-gradient(135deg, rgba(129,17,48,.74), rgba(207,43,83,.57) 48%, rgba(255,144,133,.46)) !important;
-  animation: lgV6PetalA calc(var(--lg-speed, 7s) * .82) ease-in-out infinite alternate !important;
-}
 /* Coral glass lens */
-#lg-animated-backdrop .lg-orb-2 {
-  width: 27vw !important; height: 31vh !important;
-  min-width: 210px !important; min-height: 190px !important;
-  max-width: 410px !important; max-height: 340px !important;
-  right: -3% !important; top: 12% !important; left: auto !important; bottom: auto !important;
-  border-radius: 54% 46% 62% 38% / 42% 55% 45% 58% !important;
-  background: linear-gradient(148deg, rgba(255,128,111,.66), rgba(235,82,117,.48) 54%, rgba(255,202,132,.40)) !important;
-  animation: lgV6PetalB calc(var(--lg-speed, 7s) * .94) ease-in-out infinite alternate !important;
-}
 /* Violet satin petal */
-#lg-animated-backdrop .lg-orb-3 {
-  width: 29vw !important; height: 23vh !important;
-  min-width: 220px !important; min-height: 150px !important;
-  max-width: 450px !important; max-height: 260px !important;
-  left: 27% !important; bottom: -7% !important; right: auto !important; top: auto !important;
-  border-radius: 42% 58% 34% 66% / 60% 42% 58% 40% !important;
-  background: linear-gradient(125deg, rgba(117,83,173,.48), rgba(190,105,164,.44) 58%, rgba(255,156,151,.33)) !important;
-  animation: lgV6PetalC calc(var(--lg-speed, 7s) * 1.08) ease-in-out infinite alternate !important;
-}
 /* Teal glass leaf */
-#lg-animated-backdrop .lg-orb-4 {
-  width: 19vw !important; height: 25vh !important;
-  min-width: 160px !important; min-height: 170px !important;
-  max-width: 300px !important; max-height: 300px !important;
-  right: 24% !important; bottom: 17% !important; left: auto !important; top: auto !important;
-  border-radius: 62% 38% 44% 56% / 42% 58% 42% 58% !important;
-  background: linear-gradient(145deg, rgba(55,164,168,.50), rgba(103,195,190,.42) 58%, rgba(188,224,204,.30)) !important;
-  animation: lgV6PetalD calc(var(--lg-speed, 7s) * .76) ease-in-out infinite alternate !important;
-}
 
 /* Eight smaller pieces create a richer composition without noisy dots or grids. */
-#lg-animated-backdrop .lg-deco {
-  position: absolute !important;
-  display: block !important;
-  pointer-events: none !important;
-  border: 1px solid rgba(255,255,255,.72) !important;
-  box-shadow: 0 14px 34px rgba(79,31,65,.10), inset 0 2px 5px rgba(255,255,255,.68) !important;
-  backdrop-filter: blur(8px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(160%) !important;
-  will-change: transform !important;
-}
-.lg-deco-1 {
-  left: 43% !important; top: 7% !important; width: 17vw !important; height: 10vh !important;
-  border-radius: 68% 32% 60% 40% / 56% 42% 58% 44% !important;
-  background: linear-gradient(115deg, rgba(207,38,82,.62), rgba(255,144,128,.43), rgba(255,212,145,.28)) !important;
-  animation: lgV6Float1 calc(var(--lg-speed, 7s) * .72) ease-in-out infinite alternate !important;
-}
-.lg-deco-2 {
-  right: 9% !important; top: 58% !important; width: 13vw !important; height: 16vh !important;
-  border-radius: 50% 50% 44% 56% / 58% 42% 58% 42% !important;
-  background: linear-gradient(145deg, rgba(255,191,103,.54), rgba(246,126,104,.44), rgba(221,77,116,.34)) !important;
-  animation: lgV6Float2 calc(var(--lg-speed, 7s) * .84) ease-in-out infinite alternate !important;
-}
-.lg-deco-3 {
-  left: 10% !important; bottom: 8% !important; width: 18vw !important; height: 9vh !important;
-  border-radius: 30% 70% 38% 62% / 55% 45% 55% 45% !important;
-  background: linear-gradient(110deg, rgba(116,80,178,.48), rgba(202,107,163,.48), rgba(250,145,140,.35)) !important;
-  animation: lgV6Float3 calc(var(--lg-speed, 7s) * .91) ease-in-out infinite alternate !important;
-}
-.lg-deco-4 {
-  right: 34% !important; top: 24% !important; width: 9vw !important; height: 13vh !important;
-  border-radius: 48% 52% 60% 40% / 40% 56% 44% 60% !important;
-  background: linear-gradient(145deg, rgba(66,176,184,.49), rgba(128,205,195,.37), rgba(255,255,255,.23)) !important;
-  animation: lgV6Float4 calc(var(--lg-speed, 7s) * .68) ease-in-out infinite alternate !important;
-}
-.lg-deco-5 {
-  left: 56% !important; bottom: 17% !important; width: 8vw !important; height: 8vw !important;
-  max-width: 128px !important; max-height: 128px !important;
-  border-radius: 50% !important;
-  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.94), rgba(255,195,135,.48) 28%, rgba(226,76,116,.31) 68%, rgba(255,255,255,.12)) !important;
-  animation: lgV6Bubble1 calc(var(--lg-speed, 7s) * .74) ease-in-out infinite alternate !important;
-}
-.lg-deco-6 {
-  left: 24% !important; top: 13% !important; width: 7vw !important; height: 7vw !important;
-  max-width: 110px !important; max-height: 110px !important;
-  border-radius: 50% !important; background: transparent !important;
-  border: 12px solid rgba(255,255,255,.48) !important;
-  box-shadow: 0 8px 28px rgba(135,35,75,.10), inset 0 0 0 7px rgba(190,38,81,.12) !important;
-  animation: lgV6Ring1 calc(var(--lg-speed, 7s) * .9) linear infinite !important;
-}
-.lg-deco-7 {
-  right: 47% !important; bottom: 5% !important; width: 6vw !important; height: 15vh !important;
-  border-radius: 999px !important;
-  background: linear-gradient(180deg, rgba(84,181,190,.50), rgba(148,117,205,.45), rgba(235,104,137,.39)) !important;
-  animation: lgV6Float5 calc(var(--lg-speed, 7s) * .65) ease-in-out infinite alternate !important;
-}
-.lg-deco-8 {
-  right: 18% !important; top: 6% !important; width: 8vw !important; height: 8vw !important;
-  max-width: 118px !important; max-height: 118px !important;
-  border-radius: 50% !important;
-  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.96), rgba(133,202,205,.43) 32%, rgba(118,95,188,.28) 70%, transparent 100%) !important;
-  animation: lgV6Bubble2 calc(var(--lg-speed, 7s) * .8) ease-in-out infinite alternate !important;
-}
-
-@keyframes lgV6SilkRibbonA {
-  0% { transform: translate3d(-1vw, -1vh, 0) rotate(-20deg) scale(.96); }
-  100% { transform: translate3d(7vw, 4vh, 0) rotate(-9deg) scale(1.06); }
-}
-@keyframes lgV6SilkRibbonB {
-  0% { transform: translate3d(2vw, 2vh, 0) rotate(18deg) scale(1); }
-  100% { transform: translate3d(-7vw, -4vh, 0) rotate(7deg) scale(1.08); }
-}
-@keyframes lgV6PetalA { from { transform: translate3d(0,0,0) rotate(-12deg); } to { transform: translate3d(7vw,-5vh,0) rotate(8deg); } }
-@keyframes lgV6PetalB { from { transform: translate3d(0,0,0) rotate(8deg); } to { transform: translate3d(-8vw,7vh,0) rotate(-9deg); } }
-@keyframes lgV6PetalC { from { transform: translate3d(0,0,0) rotate(-7deg); } to { transform: translate3d(5vw,-8vh,0) rotate(11deg); } }
-@keyframes lgV6PetalD { from { transform: translate3d(0,0,0) rotate(8deg); } to { transform: translate3d(-7vw,-6vh,0) rotate(-11deg); } }
-@keyframes lgV6Float1 { from { transform: translate3d(-2vw,1vh,0) rotate(-12deg); } to { transform: translate3d(4vw,6vh,0) rotate(9deg); } }
-@keyframes lgV6Float2 { from { transform: translate3d(0,0,0) rotate(5deg) scale(.92); } to { transform: translate3d(-4vw,-7vh,0) rotate(28deg) scale(1.12); } }
-@keyframes lgV6Float3 { from { transform: translate3d(0,0,0) rotate(16deg); } to { transform: translate3d(6vw,-4vh,0) rotate(-8deg); } }
-@keyframes lgV6Float4 { from { transform: translate3d(0,0,0) rotate(-8deg); } to { transform: translate3d(-5vw,6vh,0) rotate(18deg); } }
-@keyframes lgV6Float5 { from { transform: translate3d(0,0,0) rotate(-20deg); } to { transform: translate3d(4vw,-8vh,0) rotate(18deg); } }
-@keyframes lgV6Bubble1 { from { transform: translate3d(0,0,0) scale(.84); } to { transform: translate3d(-5vw,-8vh,0) scale(1.13); } }
-@keyframes lgV6Bubble2 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(5vw,7vh,0) scale(.82); } }
-@keyframes lgV6Ring1 { from { transform: rotate(0deg) scale(.9); } to { transform: rotate(360deg) scale(1.08); } }
 
 /* Make the moving backdrop follow the user's motion setting and stop when paused. */
-#lg-animated-backdrop.lg-paused::before,
-#lg-animated-backdrop.lg-paused::after,
-#lg-animated-backdrop.lg-paused .lg-orb,
-#lg-animated-backdrop.lg-paused .lg-deco {
-  animation-play-state: paused !important;
-}
-@media (max-width: 900px) {
-  #lg-animated-backdrop .lg-deco-1 { left: 35% !important; }
-  #lg-animated-backdrop .lg-deco-2 { right: 2% !important; }
-  #lg-animated-backdrop .lg-deco-3 { left: 2% !important; }
-}
-@media (max-width: 640px) {
-  #lg-animated-backdrop .lg-orb { opacity: .38 !important; }
-  #lg-animated-backdrop .lg-deco { opacity: .48 !important; }
-  #lg-animated-backdrop::before { width: 110vw !important; height: 23vh !important; }
-  #lg-animated-backdrop::after { width: 115vw !important; height: 26vh !important; }
-}
 
 /* Search result dropdown: spring-like entrance, animated edge light, and staggered result cards. */
 #app .search-dropdown {
@@ -7502,22 +6787,17 @@ html, body{
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #lg-animated-backdrop::before,
-  #lg-animated-backdrop::after,
-  #lg-animated-backdrop .lg-orb,
-  #lg-animated-backdrop .lg-deco,
   #app .search-dropdown,
-  #app .search-dropdown::before,
-  #app .search-dropdown > div {
+#app .search-dropdown::before,
+#app .search-dropdown > div {
     animation: none !important;
     transition: none !important;
   }
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-true-liquid-glass-v9 ===== */
 
-<style id="sivifal-true-liquid-glass-v9">
 /* TRUE LIQUID GLASS: translucent surfaces that reveal the animated scene underneath. */
 :root {
   --lg-glass-edge: rgba(255,255,255,.76);
@@ -7615,24 +6895,15 @@ html, body{
   #app .search-dropdown,
   #app .search-dropdown > div { animation: none !important; transition: none !important; }
 }
-</style>
 
-<style id="sivifal-organic-aurora-motion-v9">
+
+/* ===== Preserved CSS layer: sivifal-organic-aurora-motion-v9 ===== */
+
 /* Keep the current rose/coral/violet/teal palette; remove predictable CSS ping-pong loops. */
-#lg-animated-backdrop::before,
-#lg-animated-backdrop::after,
-#lg-animated-backdrop .lg-orb,
-#lg-animated-backdrop .lg-deco {
-  animation: none !important;
-}
-#lg-animated-backdrop .lg-orb,
-#lg-animated-backdrop .lg-deco {
-  will-change: transform !important;
-}
-</style>
 
 
-<style id="sivifal-premium-liquid-sculpture-v11">
+/* ===== Preserved CSS layer: sivifal-premium-liquid-sculpture-v11 ===== */
+
 /* Premium rose-gold liquid-glass scene: sculpted forms, crisp rims and layered light. */
 :root {
   --lg-scene-rose: rgba(202, 48, 91, .62);
@@ -7652,231 +6923,16 @@ html, body{
     linear-gradient(132deg, #fff8f6 0%, #f5e7ed 45%, #f1edf4 76%, #f8eee8 100%) !important;
   background-attachment: fixed !important;
 }
-#lg-animated-backdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
-  isolation: isolate !important;
-  opacity: 1 !important;
-  background: transparent !important;
-}
-#lg-animated-backdrop::before,
-#lg-animated-backdrop::after { content: none !important; display: none !important; }
 
 /* Wide satin-glass ribbons: the SVG curves give the scene an intentional, editorial shape. */
-#lg-animated-backdrop .lg-ribbon {
-  position: absolute !important;
-  display: block !important;
-  overflow: visible !important;
-  pointer-events: none !important;
-  transform-origin: 50% 50% !important;
-  will-change: transform !important;
-  filter: drop-shadow(0 24px 38px rgba(116, 39, 70, .10)) !important;
-  opacity: .82 !important;
-}
-#lg-animated-backdrop .lg-ribbon svg {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  overflow: visible !important;
-}
-#lg-animated-backdrop .lg-ribbon-1 {
-  left: -13vw !important; top: 2vh !important;
-  width: 88vw !important; height: 48vh !important;
-}
-#lg-animated-backdrop .lg-ribbon-2 {
-  right: -16vw !important; bottom: -8vh !important;
-  width: 84vw !important; height: 49vh !important;
-  opacity: .72 !important;
-}
-#lg-animated-backdrop .lg-ribbon-3 {
-  left: 18vw !important; top: 42vh !important;
-  width: 68vw !important; height: 30vh !important;
-  opacity: .56 !important;
-}
 
 /* Large glass petals: not blurred blobs, but translucent sculptural lenses. */
-#lg-animated-backdrop .lg-orb {
-  position: absolute !important;
-  display: block !important;
-  overflow: visible !important;
-  border: 1px solid rgba(255,255,255,.70) !important;
-  opacity: .76 !important;
-  filter: drop-shadow(0 22px 34px rgba(109, 34, 69, .14)) saturate(138%) !important;
-  backdrop-filter: blur(9px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(9px) saturate(165%) !important;
-  box-shadow: inset 0 2px 3px rgba(255,255,255,.78), inset 0 -14px 22px rgba(126,34,73,.08), 0 18px 38px rgba(104,33,66,.10) !important;
-  transform-origin: center center !important;
-  will-change: transform !important;
-}
-#lg-animated-backdrop .lg-orb::before,
-#lg-animated-backdrop .lg-orb::after,
-#lg-animated-backdrop .lg-deco::before,
-#lg-animated-backdrop .lg-deco::after {
-  content: "" !important;
-  position: absolute !important;
-  display: block !important;
-  pointer-events: none !important;
-}
-#lg-animated-backdrop .lg-orb::before,
-#lg-animated-backdrop .lg-deco::before {
-  inset: 5px !important;
-  border: 1px solid rgba(255,255,255,.48) !important;
-  border-radius: inherit !important;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.42) !important;
-}
-#lg-animated-backdrop .lg-orb::after,
-#lg-animated-backdrop .lg-deco::after {
-  left: 10% !important; top: 8% !important;
-  width: 54% !important; height: 17% !important;
-  border-radius: 50% !important;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.46), transparent) !important;
-  filter: blur(3px) !important;
-  transform: rotate(-18deg) !important;
-}
-#lg-animated-backdrop .lg-orb-1 {
-  width: 38vw !important; height: 34vh !important;
-  min-width: 280px !important; min-height: 210px !important;
-  max-width: 620px !important; max-height: 410px !important;
-  left: -8vw !important; top: 27vh !important;
-  border-radius: 68% 32% 61% 39% / 48% 43% 57% 52% !important;
-  background: radial-gradient(ellipse at 30% 23%, rgba(255,255,255,.73), transparent 26%), linear-gradient(142deg, rgba(155,24,63,.78), rgba(221,66,111,.62) 46%, rgba(255,151,139,.42)) !important;
-}
-#lg-animated-backdrop .lg-orb-2 {
-  width: 34vw !important; height: 39vh !important;
-  min-width: 260px !important; min-height: 240px !important;
-  max-width: 540px !important; max-height: 480px !important;
-  right: -7vw !important; top: 9vh !important;
-  border-radius: 42% 58% 36% 64% / 51% 39% 61% 49% !important;
-  background: radial-gradient(ellipse at 27% 20%, rgba(255,255,255,.78), transparent 25%), linear-gradient(148deg, rgba(255,171,139,.70), rgba(236,101,132,.58) 48%, rgba(174,91,145,.37)) !important;
-}
-#lg-animated-backdrop .lg-orb-3 {
-  width: 41vw !important; height: 30vh !important;
-  min-width: 300px !important; min-height: 190px !important;
-  max-width: 660px !important; max-height: 370px !important;
-  left: 22vw !important; bottom: -10vh !important;
-  border-radius: 52% 48% 69% 31% / 47% 62% 38% 53% !important;
-  background: radial-gradient(ellipse at 35% 16%, rgba(255,255,255,.68), transparent 26%), linear-gradient(125deg, rgba(135,91,157,.56), rgba(213,102,146,.52) 55%, rgba(255,189,143,.39)) !important;
-}
-#lg-animated-backdrop .lg-orb-4 {
-  width: 25vw !important; height: 34vh !important;
-  min-width: 190px !important; min-height: 220px !important;
-  max-width: 390px !important; max-height: 410px !important;
-  right: 21vw !important; bottom: 9vh !important;
-  border-radius: 62% 38% 47% 53% / 44% 59% 41% 56% !important;
-  background: radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.76), transparent 25%), linear-gradient(145deg, rgba(91,177,174,.48), rgba(175,197,187,.36) 48%, rgba(238,180,166,.37)) !important;
-}
 
 /* Twelve small pieces create a curated composition of lenses, loops and curved glass flakes. */
-#lg-animated-backdrop .lg-deco {
-  position: absolute !important;
-  display: block !important;
-  pointer-events: none !important;
-  transform-origin: center center !important;
-  border: 1px solid rgba(255,255,255,.76) !important;
-  box-shadow: 0 16px 32px rgba(94,31,69,.12), inset 0 2px 4px rgba(255,255,255,.84), inset 0 -7px 13px rgba(129,48,89,.06) !important;
-  backdrop-filter: blur(8px) saturate(175%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(175%) !important;
-  will-change: transform !important;
-  opacity: .78 !important;
-}
-#lg-animated-backdrop .lg-deco-1 {
-  left: 42vw !important; top: 7vh !important; width: 17vw !important; height: 8vh !important;
-  border-radius: 100% 15% 100% 15% / 85% 20% 85% 20% !important;
-  background: linear-gradient(112deg, rgba(183,34,80,.56), rgba(244,132,143,.43), rgba(255,213,167,.30)) !important;
-}
-#lg-animated-backdrop .lg-deco-2 {
-  right: 8vw !important; top: 56vh !important; width: 12vw !important; height: 17vh !important;
-  border-radius: 56% 44% 66% 34% / 45% 55% 45% 55% !important;
-  background: radial-gradient(ellipse at 29% 20%, rgba(255,255,255,.82), transparent 28%), linear-gradient(145deg, rgba(255,202,142,.68), rgba(233,110,125,.43), rgba(162,103,158,.32)) !important;
-}
-#lg-animated-backdrop .lg-deco-3 {
-  left: 7vw !important; bottom: 7vh !important; width: 18vw !important; height: 7vh !important;
-  border-radius: 100% 4% 100% 4% / 70% 18% 82% 30% !important;
-  background: linear-gradient(105deg, rgba(128,79,155,.48), rgba(211,119,158,.44), rgba(255,187,150,.34)) !important;
-}
-#lg-animated-backdrop .lg-deco-4 {
-  right: 34vw !important; top: 18vh !important; width: 8vw !important; height: 13vh !important;
-  border-radius: 54% 46% 34% 66% / 39% 58% 42% 61% !important;
-  background: linear-gradient(145deg, rgba(97,184,181,.48), rgba(205,220,198,.37), rgba(255,255,255,.36)) !important;
-}
-#lg-animated-backdrop .lg-deco-5 {
-  left: 57vw !important; bottom: 14vh !important; width: 7vw !important; height: 7vw !important;
-  max-width: 116px !important; max-height: 116px !important;
-  border-radius: 50% !important;
-  background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.98), rgba(255,211,167,.57) 25%, rgba(226,92,131,.36) 68%, rgba(255,255,255,.12)) !important;
-}
-#lg-animated-backdrop .lg-deco-6 {
-  left: 19vw !important; top: 14vh !important; width: 8vw !important; height: 8vw !important;
-  max-width: 125px !important; max-height: 125px !important;
-  border-radius: 50% !important;
-  border: 8px solid transparent !important;
-  background: linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)) padding-box, conic-gradient(from 35deg, rgba(255,255,255,.95), rgba(211,94,135,.64), rgba(255,208,163,.84), rgba(255,255,255,.95)) border-box !important;
-  box-shadow: 0 12px 28px rgba(130,43,79,.12), inset 0 0 0 2px rgba(255,255,255,.30) !important;
-}
-#lg-animated-backdrop .lg-deco-7 {
-  right: 47vw !important; bottom: 5vh !important; width: 6vw !important; height: 14vh !important;
-  border-radius: 100% 20% 100% 20% / 70% 28% 72% 30% !important;
-  background: linear-gradient(180deg, rgba(97,184,181,.50), rgba(143,121,190,.43), rgba(235,112,149,.40)) !important;
-}
-#lg-animated-backdrop .lg-deco-8 {
-  right: 16vw !important; top: 5vh !important; width: 8vw !important; height: 8vw !important;
-  max-width: 124px !important; max-height: 124px !important;
-  border-radius: 50% !important;
-  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.98), rgba(137,206,204,.46) 30%, rgba(136,102,178,.32) 72%, transparent 100%) !important;
-}
-#lg-animated-backdrop .lg-deco-9 {
-  left: 31vw !important; top: 63vh !important; width: 13vw !important; height: 5vh !important;
-  border-radius: 100% 10% 100% 10% / 80% 25% 75% 20% !important;
-  background: linear-gradient(100deg, rgba(255,255,255,.18), rgba(244,128,151,.52), rgba(255,211,167,.40)) !important;
-}
-#lg-animated-backdrop .lg-deco-10 {
-  right: 5vw !important; top: 31vh !important; width: 7vw !important; height: 11vh !important;
-  border-radius: 48% 52% 62% 38% / 62% 36% 64% 38% !important;
-  background: linear-gradient(145deg, rgba(255,255,255,.58), rgba(221,119,157,.42), rgba(137,102,177,.30)) !important;
-}
-#lg-animated-backdrop .lg-deco-11 {
-  left: 4vw !important; top: 47vh !important; width: 8vw !important; height: 12vh !important;
-  border-radius: 63% 37% 45% 55% / 48% 60% 40% 52% !important;
-  background: linear-gradient(145deg, rgba(255,205,151,.52), rgba(231,112,135,.43), rgba(171,101,158,.28)) !important;
-}
-#lg-animated-backdrop .lg-deco-12 {
-  right: 37vw !important; bottom: 8vh !important; width: 9vw !important; height: 4vh !important;
-  border-radius: 100% !important;
-  background: linear-gradient(90deg, rgba(255,255,255,.20), rgba(255,255,255,.72), rgba(255,255,255,.18)) !important;
-  filter: blur(1px) !important;
-}
-
-@media (max-width: 900px) {
-  #lg-animated-backdrop .lg-ribbon-1 { width: 112vw !important; left: -27vw !important; }
-  #lg-animated-backdrop .lg-ribbon-2 { width: 110vw !important; right: -31vw !important; }
-  #lg-animated-backdrop .lg-ribbon-3 { width: 88vw !important; left: 8vw !important; }
-  #lg-animated-backdrop .lg-orb-1 { left: -18vw !important; }
-  #lg-animated-backdrop .lg-orb-2 { right: -18vw !important; }
-}
-@media (max-width: 640px) {
-  #lg-animated-backdrop .lg-ribbon { opacity: .58 !important; }
-  #lg-animated-backdrop .lg-orb { opacity: .52 !important; }
-  #lg-animated-backdrop .lg-deco { opacity: .56 !important; }
-  #lg-animated-backdrop .lg-orb-1,
-  #lg-animated-backdrop .lg-orb-2 { min-width: 220px !important; min-height: 190px !important; }
-  #lg-animated-backdrop .lg-deco-3,
-  #lg-animated-backdrop .lg-deco-7,
-  #lg-animated-backdrop .lg-deco-12 { display: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #lg-animated-backdrop .lg-ribbon,
-  #lg-animated-backdrop .lg-orb,
-  #lg-animated-backdrop .lg-deco { animation: none !important; transform: none !important; }
-}
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-windows-bloom-wallpaper-v13 ===== */
 
-
-<style id="sivifal-windows-bloom-wallpaper-v13">
 /* Premium dynamic wallpaper: a soft pearl canvas with flowing, sculpted roseglass folds. */
 :root {
   --lg-wallpaper-pearl: #f8eef0;
@@ -7897,185 +6953,19 @@ html, body{
     linear-gradient(142deg, #fff9f7 0%, #f8edf0 34%, #f2eaf1 68%, #f7eee8 100%) !important;
   background-attachment: fixed !important;
 }
-#lg-animated-backdrop {
-  position: fixed !important;
-  inset: -3vh -2vw !important;
-  z-index: 0 !important;
-  overflow: hidden !important;
-  isolation: isolate !important;
-  pointer-events: none !important;
-  opacity: 1 !important;
-  background: transparent !important;
-}
 
 
 /* SVG satin bands: broad, sculptural and luminous, not small decorative geometry. */
-#lg-animated-backdrop .lg-ribbon {
-  display: block !important;
-  position: absolute !important;
-  overflow: visible !important;
-  transform-origin: 50% 50% !important;
-  animation: none !important;
-  will-change: transform !important;
-  filter: drop-shadow(0 28px 42px rgba(111, 38, 70, .10)) saturate(112%) !important;
-  opacity: .72 !important;
-}
-#lg-animated-backdrop .lg-ribbon svg {
-  width: 100% !important;
-  height: 100% !important;
-  display: block !important;
-  overflow: visible !important;
-}
-#lg-animated-backdrop .lg-ribbon-1 {
-  left: -17vw !important; top: -1vh !important;
-  width: 96vw !important; height: 53vh !important;
-  opacity: .69 !important;
-}
-#lg-animated-backdrop .lg-ribbon-2 {
-  right: -19vw !important; bottom: -11vh !important;
-  width: 93vw !important; height: 56vh !important;
-  opacity: .62 !important;
-}
-#lg-animated-backdrop .lg-ribbon-3 {
-  left: 13vw !important; top: 37vh !important;
-  width: 76vw !important; height: 37vh !important;
-  opacity: .46 !important;
-}
 
 /* The bloom folds: long organic lenses with a satin highlight and subtle inner contour. */
-#lg-animated-backdrop .lg-silk-sheet {
-  position: absolute !important;
-  display: block !important;
-  pointer-events: none !important;
-  transform-origin: 50% 50% !important;
-  overflow: visible !important;
-  border: 1px solid rgba(255,255,255,.69) !important;
-  backdrop-filter: blur(2px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(2px) saturate(150%) !important;
-  box-shadow: 0 30px 66px rgba(111,39,72,.10),
-              inset 0 2px 3px rgba(255,255,255,.80),
-              inset 0 -18px 26px rgba(115,37,70,.055) !important;
-  will-change: transform, border-radius !important;
-  opacity: .76 !important;
-}
-#lg-animated-backdrop .lg-silk-sheet::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 3.5% 4% !important;
-  border: 1px solid rgba(255,255,255,.38) !important;
-  border-radius: inherit !important;
-  box-shadow: inset 0 1px 2px rgba(255,255,255,.30) !important;
-  pointer-events: none !important;
-}
-#lg-animated-backdrop .lg-silk-sheet::after {
-  content: "" !important;
-  position: absolute !important;
-  width: 66% !important;
-  height: 22% !important;
-  left: 9% !important;
-  top: 8% !important;
-  border-radius: 50% !important;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.48), rgba(255,255,255,.08), transparent) !important;
-  filter: blur(8px) !important;
-  transform: rotate(-17deg) !important;
-  pointer-events: none !important;
-}
-#lg-animated-backdrop .lg-silk-sheet-1 {
-  left: -15vw !important; top: 1vh !important;
-  width: 64vw !important; height: 43vh !important;
-  min-width: 460px !important;
-  border-radius: 76% 24% 62% 38% / 48% 54% 46% 52% !important;
-  background:
-    radial-gradient(ellipse at 28% 20%, rgba(255,255,255,.83), transparent 29%),
-    linear-gradient(132deg, rgba(139,20,57,.72) 0%, rgba(197,48,91,.58) 37%, rgba(242,129,139,.42) 72%, rgba(255,211,177,.33) 100%) !important;
-}
-#lg-animated-backdrop .lg-silk-sheet-2 {
-  right: -17vw !important; top: 23vh !important;
-  width: 62vw !important; height: 53vh !important;
-  min-width: 430px !important;
-  border-radius: 32% 68% 38% 62% / 48% 38% 62% 52% !important;
-  background:
-    radial-gradient(ellipse at 32% 18%, rgba(255,255,255,.78), transparent 27%),
-    linear-gradient(148deg, rgba(255,192,154,.62) 0%, rgba(233,111,135,.52) 42%, rgba(161,105,164,.42) 76%, rgba(255,232,216,.30) 100%) !important;
-}
-#lg-animated-backdrop .lg-silk-sheet-3 {
-  left: 24vw !important; bottom: -25vh !important;
-  width: 61vw !important; height: 44vh !important;
-  min-width: 440px !important;
-  border-radius: 58% 42% 72% 28% / 43% 58% 42% 57% !important;
-  background:
-    radial-gradient(ellipse at 34% 16%, rgba(255,255,255,.80), transparent 25%),
-    linear-gradient(126deg, rgba(131,91,160,.50) 0%, rgba(207,112,151,.52) 43%, rgba(255,185,151,.43) 76%, rgba(111,183,178,.27) 100%) !important;
-}
 
 /* Four larger bloom petals, with softer edges and richer light transmission. */
-#lg-animated-backdrop .lg-orb {
-  animation: none !important;
-  opacity: .62 !important;
-  border: 1px solid rgba(255,255,255,.72) !important;
-  filter: drop-shadow(0 26px 42px rgba(104,35,67,.12)) saturate(128%) !important;
-  backdrop-filter: blur(10px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(170%) !important;
-  box-shadow: inset 0 2px 4px rgba(255,255,255,.86),
-              inset 0 -16px 24px rgba(120,35,72,.07),
-              0 22px 46px rgba(104,35,67,.10) !important;
-  will-change: transform, border-radius !important;
-}
-#lg-animated-backdrop .lg-orb-1 {
-  left: -11vw !important; top: 35vh !important;
-  width: 40vw !important; height: 36vh !important;
-  border-radius: 70% 30% 62% 38% / 48% 44% 56% 52% !important;
-  background: radial-gradient(ellipse at 29% 20%, rgba(255,255,255,.78), transparent 28%),
-              linear-gradient(142deg, rgba(147,22,59,.65), rgba(220,76,115,.48) 52%, rgba(255,168,145,.34)) !important;
-}
-#lg-animated-backdrop .lg-orb-2 {
-  right: -10vw !important; top: 4vh !important;
-  width: 37vw !important; height: 40vh !important;
-  border-radius: 42% 58% 36% 64% / 51% 39% 61% 49% !important;
-  background: radial-gradient(ellipse at 27% 20%, rgba(255,255,255,.83), transparent 26%),
-              linear-gradient(145deg, rgba(255,190,151,.59), rgba(230,105,134,.46) 50%, rgba(166,104,158,.31)) !important;
-}
-#lg-animated-backdrop .lg-orb-3 {
-  left: 23vw !important; bottom: -17vh !important;
-  width: 43vw !important; height: 34vh !important;
-  border-radius: 54% 46% 68% 32% / 47% 62% 38% 53% !important;
-  background: radial-gradient(ellipse at 35% 15%, rgba(255,255,255,.76), transparent 27%),
-              linear-gradient(125deg, rgba(139,101,167,.48), rgba(211,105,151,.45) 56%, rgba(255,194,151,.34)) !important;
-}
-#lg-animated-backdrop .lg-orb-4 {
-  right: 18vw !important; bottom: 10vh !important;
-  width: 27vw !important; height: 35vh !important;
-  border-radius: 62% 38% 47% 53% / 44% 59% 41% 56% !important;
-  background: radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.80), transparent 25%),
-              linear-gradient(145deg, rgba(105,184,180,.42), rgba(180,197,190,.33) 48%, rgba(239,178,165,.35)) !important;
-}
 
 /* Retire the small rings and chips: the wallpaper should feel like one composed bloom sculpture. */
-#lg-animated-backdrop .lg-deco { display: none !important; animation: none !important; }
-@media (max-width: 900px) {
-  #lg-animated-backdrop .lg-ribbon-1 { left: -25vw !important; width: 118vw !important; }
-  #lg-animated-backdrop .lg-ribbon-2 { right: -28vw !important; width: 116vw !important; }
-  #lg-animated-backdrop .lg-ribbon-3 { left: 5vw !important; width: 92vw !important; }
-  #lg-animated-backdrop .lg-silk-sheet { opacity: .58 !important; }
-  #lg-animated-backdrop .lg-orb-1 { left: -22vw !important; }
-  #lg-animated-backdrop .lg-orb-2 { right: -22vw !important; }
-}
-@media (max-width: 640px) {
-  #lg-animated-backdrop .lg-ribbon { opacity: .48 !important; }
-  #lg-animated-backdrop .lg-orb { opacity: .42 !important; }
-  #lg-animated-backdrop .lg-silk-sheet { opacity: .44 !important; }
-  #lg-animated-backdrop .lg-silk-sheet-1 { left: -40vw !important; }
-  #lg-animated-backdrop .lg-silk-sheet-2 { right: -42vw !important; }
-  #lg-animated-backdrop .lg-silk-sheet-3 { left: 8vw !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #lg-animated-backdrop .lg-ribbon,
-  #lg-animated-backdrop .lg-orb,
-  #lg-animated-backdrop .lg-silk-sheet { animation: none !important; transform: none !important; }
-}
-</style>
 
-<style id="sivifal-analysis-delta-clean-v16">
+
+/* ===== Preserved CSS layer: sivifal-analysis-delta-clean-v16 ===== */
+
 /* A clean actual-score capsule only; no separate goal-score tile in the header. */
 #app header.glass-panel .score-display-group { flex: 0 1 auto !important; min-width: 0 !important; }
 #app .analysis-score-change {
@@ -8097,21 +6987,10 @@ html, body{
 @media (max-width: 900px) {
   #app header.glass-panel .score-display-group { width: auto; }
 }
-</style>
-
-<style id="sivifal-analysis-target-note-v1">
-#app .analysis-target-impact {
-  border-color: rgba(124,58,237,.22) !important;
-  background: linear-gradient(135deg,rgba(245,240,255,.72),rgba(255,255,255,.46)) !important;
-  color: #51327b !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.72);
-}
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-crimson-fluid-studio-v17 ===== */
 
-
-<style id="sivifal-crimson-fluid-studio-v17">
 /* Final wallpaper cascade: supersede the legacy pastel wallpaper layers. */
 html, body{
   min-height: 100% !important;
@@ -8210,6 +7089,7 @@ html, body{
   
   .lg-fluid-theme-list button { font-size: 10px; padding: 8px 3px; gap: 4px; }
 }
+
 </style>
 
 <script id="sivifal-fluid-canvas-engine-hust-pearl">
@@ -8234,10 +7114,10 @@ html, body{
     // Các nấc chất lượng. Mật độ do người dùng chọn vẫn được nhân thêm ở syncParticleCount().
     const QUALITY_PROFILES = [
         // Tier 0–2: vẫn giữ quầng liquid và hạt ở vị trí tĩnh; không chạy hoạt ảnh nền.
-        { name: 'Tiết kiệm tối đa', maxDpr: 1, baseParticles: 12, frameInterval: 1000 / 12, orbCount: 4, touchInteraction: false, animateParticles: false, animateOrbs: false },
-        { name: 'Máy cấu hình thấp', maxDpr: 1, baseParticles: 22, frameInterval: 1000 / 15, orbCount: 4, touchInteraction: false, animateParticles: false, animateOrbs: false },
-        { name: 'Cân bằng', maxDpr: 1.15, baseParticles: 42, frameInterval: 1000 / 30, orbCount: 5, touchInteraction: false, animateParticles: false, animateOrbs: false },
-        { name: 'Hiệu năng cao', maxDpr: 1.4, baseParticles: 72, frameInterval: 1000 / 40, orbCount: 3, touchInteraction: true, animateParticles: true, animateOrbs: true },
+        { name: 'Tiết kiệm tối đa', maxDpr: 1, baseParticles: 12, frameInterval: 1000 / 12, orbCount: 6, touchInteraction: false, animateParticles: false, animateOrbs: false },
+        { name: 'Máy cấu hình thấp', maxDpr: 1, baseParticles: 22, frameInterval: 1000 / 15, orbCount: 6, touchInteraction: false, animateParticles: false, animateOrbs: false },
+        { name: 'Cân bằng', maxDpr: 1.15, baseParticles: 42, frameInterval: 1000 / 30, orbCount: 6, touchInteraction: false, animateParticles: false, animateOrbs: false },
+        { name: 'Hiệu năng cao', maxDpr: 1.4, baseParticles: 72, frameInterval: 1000 / 40, orbCount: 6, touchInteraction: true, animateParticles: true, animateOrbs: true },
         { name: 'Đầy đủ', maxDpr: 1.75, baseParticles: 112, frameInterval: 1000 / 60, orbCount: 6, touchInteraction: true, animateParticles: true, animateOrbs: true }
     ];
 
@@ -8250,8 +7130,8 @@ html, body{
 
     const THEMES = {
         hustPearl: {
-            label: 'HUST Pearl', mode: 'light', bg: '#f0e5ec', staticBg: '#e1c1d1', alpha: 0.43, blend: 'source-over',
-            staticOrbPositions: [[0.18, 0.16], [0.82, 0.20], [0.19, 0.82], [0.82, 0.82], [0.50, 0.50], [0.50, 0.08]],
+            label: 'HUST Pearl', mode: 'light', bg: '#ead1de', staticBg: '#dfbdcf', alpha: 0.48, blend: 'source-over',
+            staticOrbPositions: [[0.15, 0.18], [0.50, 0.16], [0.85, 0.18], [0.15, 0.82], [0.50, 0.84], [0.85, 0.82]],
             orbs: [
                 { color: '#c83d69', r: 0.38, sx: 0.32, sy: 0.24 },
                 { color: '#9874c5', r: 0.35, sx: -0.26, sy: 0.30 },
@@ -8263,8 +7143,8 @@ html, body{
             sparkles: ['#be123c', '#c2410c', '#a16207', '#1d4ed8', '#6d28d9', '#047857', '#0e7490', '#9d174d', '#334155']
         },
         roseSunset: {
-            label: 'Rose Gold', mode: 'light', bg: '#efe2df', staticBg: '#e2c1be', alpha: 0.45, blend: 'source-over',
-            staticOrbPositions: [[0.18, 0.16], [0.82, 0.20], [0.19, 0.82], [0.82, 0.82], [0.50, 0.50], [0.50, 0.08]],
+            label: 'Rose Gold', mode: 'light', bg: '#ead5d0', staticBg: '#dfbeb8', alpha: 0.48, blend: 'source-over',
+            staticOrbPositions: [[0.15, 0.18], [0.50, 0.16], [0.85, 0.18], [0.15, 0.82], [0.50, 0.84], [0.85, 0.82]],
             orbs: [
                 { color: '#c94a66', r: 0.37, sx: 0.30, sy: 0.26 },
                 { color: '#d58a4e', r: 0.34, sx: -0.28, sy: 0.24 },
@@ -8632,8 +7512,20 @@ html, body{
         if (!width || !height) return;
         const theme = THEMES[currentThemeKey] || THEMES.hustPearl;
         const targetCount = Math.round(renderProfile.baseParticles * densityMultiplier);
-        while (particles.length < targetCount) particles.push(makeParticle(theme));
         if (particles.length > targetCount) particles.length = targetCount;
+        while (particles.length < targetCount) particles.push(makeParticle(theme));
+
+        // Rải hạt theo lưới có độ ngẫu nhiên nhẹ để tránh cụm sáng dồn vào một góc.
+        const columns = Math.max(1, Math.ceil(Math.sqrt(targetCount * width / Math.max(height, 1))));
+        const rows = Math.max(1, Math.ceil(targetCount / columns));
+        particles.forEach((particle, index) => {
+            const column = index % columns;
+            const row = Math.floor(index / columns);
+            particle.x = (column + 0.18 + Math.random() * 0.64) * width / columns;
+            particle.y = (row + 0.18 + Math.random() * 0.64) * height / rows;
+            particle.offsetX = 0;
+            particle.offsetY = 0;
+        });
     }
 
     function applyTheme(key) {
@@ -8744,9 +7636,11 @@ html, body{
                 state.ps += 0.4 * effectiveDt;
             }
 
-            const fixedPosition = !renderProfile.animateOrbs && theme.staticOrbPositions?.[i];
-            const x = fixedPosition ? width * fixedPosition[0] : width * 0.5 + Math.sin(state.px) * 0.35 * width;
-            const y = fixedPosition ? height * fixedPosition[1] : height * 0.5 + Math.cos(state.py) * 0.35 * height;
+            const anchor = theme.staticOrbPositions?.[i] || [0.5, 0.5];
+            const fixedPosition = !renderProfile.animateOrbs && anchor;
+            // Chuyển động nhẹ quanh các điểm neo cố định giúp màu phủ đều, không tụ vào giữa.
+            const x = fixedPosition ? width * anchor[0] : width * anchor[0] + Math.sin(state.px) * 0.045 * width;
+            const y = fixedPosition ? height * anchor[1] : height * anchor[1] + Math.cos(state.py) * 0.045 * height;
             const radius = maxDim * cfg.r * (renderProfile.animateOrbs ? (1 + Math.sin(state.ps) * 0.12) : 1);
             const rgb = cfg.rgb;
             const orbAlpha = !renderProfile.animateOrbs ? Math.min(0.58, theme.alpha * 1.24) : theme.alpha;
@@ -9109,7 +8003,9 @@ html, body{
 
 
 
-<style id="activity-filter-visual-preserved">
+<style id="sivifal-responsive-styles">
+/* ===== Preserved CSS layer: activity-filter-visual-preserved ===== */
+
 /* Activity status filter: stronger contrast and an unmistakable selected state. */
 .activity-filter-switch {
     display: inline-flex !important;
@@ -9184,10 +8080,10 @@ html, body{
     .activity-filter-switch { padding: 4px !important; gap: 3px !important; }
     .activity-filter-option { min-height: 32px !important; min-width: 52px !important; padding: 6px 10px !important; }
 }
-</style>
 
 
-<style id="sivifal-activity-filter-selection-final">
+/* ===== Preserved CSS layer: sivifal-activity-filter-selection-final ===== */
+
 .activity-filter-switch {
   background: rgba(255, 247, 249, .96) !important;
   border: 1px solid rgba(139, 36, 69, .30) !important;
@@ -9222,17 +8118,10 @@ html, body{
   background: #fff !important;
   box-shadow: 0 0 0 2px rgba(255,255,255,.24), 0 0 8px rgba(255,255,255,.55) !important;
 }
-</style>
 
 
+/* ===== Preserved CSS layer: hust-header-single-source-layout ===== */
 
-
-
-
-
-
-
-<style id="hust-header-single-source-layout">
 /* ===== HUST HEADER: one responsive layout, no horizontal overflow ===== */
 #app header.glass-panel {
   display: block !important;
@@ -9598,10 +8487,10 @@ html, body{
     font-size: 14px !important;
   }
 }
-</style>
 
 
-<style id="site-header-responsive-rebuild">
+/* ===== Preserved CSS layer: site-header-responsive-rebuild ===== */
+
 /* Header rebuild: retain the red liquid-glass visual language, but make layout width-safe. */
 #app header.site-header {
     box-sizing: border-box !important;
@@ -9901,10 +8790,10 @@ html, body{
     #app header.site-header .site-logout-button { width: 36px !important; min-width: 36px !important; padding: 0 !important; }
     #app header.site-header .site-logout-button span { display: none !important; }
 }
-</style>
 
 
-<style id="site-header-responsive-refinement-v2">
+/* ===== Preserved CSS layer: site-header-responsive-refinement-v2 ===== */
+
 /* Header: one compact tool line at medium widths; email must not become a stray third row. */
 #app header.site-header { overflow: visible !important; }
 #app header.site-header .site-header-inner { min-width: 0 !important; }
@@ -10135,10 +9024,10 @@ html, body{
     transform: none !important;
     pointer-events: none !important;
 }
-</style>
 
 
-<style id="sivifal-glass-clarity-and-sparkle-v10">
+/* ===== Preserved CSS layer: sivifal-glass-clarity-and-sparkle-v10 ===== */
+
 /* Default crystal-clear glass: less milky white, shorter blur, stronger colour/refraction from the animated scene. */
 :root {
     --lg-glass-edge: rgba(255,255,255,.84);
@@ -10217,10 +9106,10 @@ html, body{
         -webkit-backdrop-filter: blur(calc(var(--lg-blur,10px) + 8px)) saturate(195%) !important;
     }
 }
-</style>
 
 
-<style id="sivifal-glass-layer-balance-v11">
+/* ===== Preserved CSS layer: sivifal-glass-layer-balance-v11 ===== */
+
 /* 1) Search results: make the OUTER panel more transparent so the liquid scene is visible.
       Keep each result tile slightly denser so long criterion names remain easy to read. */
 #app .search-dropdown {
@@ -10285,27 +9174,27 @@ html, body{
     z-index: 9999 !important;
 }
 
-@media (max-width: 640px) {
-    
-}
-</style>
 
+/* ===== Preserved CSS layer: sivifal-luminous-particle-polish-v15 ===== */
 
-<style id="sivifal-luminous-particle-polish-v15">
 /* Optical particle mix: fine dust, pearl cores, diamond glints, glass bokeh and delicate light trails. */
 #lg-fluid-canvas {
     opacity: 1 !important;
     filter: saturate(1.16) contrast(1.06) brightness(1.025) !important;
 }
-</style>
-\n<style id="sivifal-particle-visibility-boost-v16">
+
+
+/* ===== Preserved CSS layer: sivifal-particle-visibility-boost-v16 ===== */
+
 /* Richer, larger optical particles: visible pearl cores, glass bubbles, diamond flares and silk-like petals. */
 #lg-fluid-canvas {
     opacity: 1 !important;
     filter: saturate(1.24) contrast(1.09) brightness(1.045) !important;
 }
-</style>
-\n<style id="sivifal-particle-crisp-visibility-v17">
+
+
+/* ===== Preserved CSS layer: sivifal-particle-crisp-visibility-v17 ===== */
+
 /* Crisp particle pass: stronger solid motifs, restrained bloom, less card blur to reveal motion beneath glass. */
 #lg-fluid-canvas {
     opacity: 1 !important;
@@ -10316,16 +9205,19 @@ html, body{
 #app .score-step {
     background-color: rgba(255,248,250,.50) !important;
 }
-</style>
-\n<style id="sivifal-transparent-shape-particles-v18">
+
+
+/* ===== Preserved CSS layer: sivifal-transparent-shape-particles-v18 ===== */
+
 /* The new particles are crisp, closed geometric forms; glass cards remain translucent. */
 #lg-fluid-canvas {
     opacity: 1 !important;
     filter: saturate(1.72) contrast(1.24) brightness(1.08) !important;
 }
-</style>
 
-<style id="sivifal-card-transparency-tune-v19">
+
+/* ===== Preserved CSS layer: sivifal-card-transparency-tune-v19 ===== */
+
 /* Hai vùng người dùng đánh dấu: thẻ hoạt động và bảng tiêu chí bên phải.
    Giảm lớp màu trắng đục, giảm blur để nền và các hạt vẫn nhìn xuyên qua. */
 
@@ -10393,10 +9285,10 @@ html, body{
 #app .dashboard-sidebar .criteria-scroll .font-mono {
     opacity: 1 !important;
 }
-</style>
 
 
-<style id="sivifal-exact-transparent-surfaces-v20">
+/* ===== Preserved CSS layer: sivifal-exact-transparent-surfaces-v20 ===== */
+
 /* 1. Activity items inside the "Danh Sách Hoạt Động" section.
    Very low white fill lets the moving background show through; text is untouched. */
 #app .dashboard-primary > section.app-card:nth-of-type(2) > div:nth-child(2) .group.app-card,
@@ -10477,10 +9369,10 @@ html, body{
 #app .dashboard-sidebar .criteria-scroll * {
     opacity: 1;
 }
-</style>
 
 
-<style id="sivifal-criteria-extra-transparent-v21">
+/* ===== Preserved CSS layer: sivifal-criteria-extra-transparent-v21 ===== */
+
 /* Chỉnh đúng các lớp nền đang phủ màu trắng trong BẢNG TIÊU CHÍ bên phải. */
 /* Vùng nền tổng thể cuộn danh sách */
 #app .dashboard-sidebar > .glass-panel > .criteria-scroll {
@@ -10543,8 +9435,10 @@ html, body{
 
 /* Giữ chữ và điểm số nguyên độ đậm, không làm mờ nội dung. */
 
-</style>
-<style id="sivifal-criteria-balanced-v22">
+
+
+/* ===== Preserved CSS layer: sivifal-criteria-balanced-v22 ===== */
+
 /* Bảng tiêu chí: độ trong ở mức trung gian, có thể nhìn nền nhưng chữ vẫn nổi rõ. */
 #app .dashboard-sidebar > .glass-panel {
     background: rgba(255,255,255,.23) !important;
@@ -10619,8 +9513,10 @@ html, body{
 #app .dashboard-sidebar .criteria-scroll * {
     opacity: 1 !important;
 }
-</style>
-<style id="sivifal-activity-card-glass-restored-v23">
+
+
+/* ===== Preserved CSS layer: sivifal-activity-card-glass-restored-v23 ===== */
+
 /* Khôi phục vẻ kính gradient nhẹ cho từng thẻ hoạt động.
    Chỉ áp dụng vào danh sách hoạt động; không thay nền trang hay bảng tiêu chí. */
 html body #app .dashboard-primary.dashboard-primary > section.app-card:nth-of-type(2) .group.app-card {
@@ -10676,9 +9572,10 @@ html body #app .dashboard-primary.dashboard-primary > section.app-card:nth-of-ty
     background-color: rgba(255,247,250,.13) !important;
     background-image: none !important;
 }
-</style>
 
-<style id="sivifal-target-criteria-modal-redesign-v24">
+
+/* ===== Preserved CSS layer: sivifal-target-criteria-modal-redesign-v24 ===== */
+
 /* ===== Target criteria popup: above the sticky header, compact and focused ===== */
 
 /* Override the old high-specificity full-screen veil.
@@ -10889,11 +9786,10 @@ html body #app .dashboard-primary.dashboard-primary > section.app-card:nth-of-ty
 @media (prefers-reduced-motion: reduce) {
     #app .assumed-criteria-dialog { animation: none !important; }
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-studio-popup-single-source-v28 ===== */
 
-<style id="sivifal-studio-popup-single-source-v28">
 /* Popup Liquid Glass Studio: luôn ở lớp body, luôn neo theo nút mở. */
 #lg-studio-dock {
     position: relative !important;
@@ -10993,6 +9889,7 @@ html body #lg-studio-popover.lg-studio-global-portal[hidden] {
         font-size: 9.5px !important;
     }
 }
+
 </style>
 
 
@@ -11089,7 +9986,9 @@ html body #lg-studio-popover.lg-studio-global-portal[hidden] {
 </script>
 
 
-<style id="sivifal-activity-list-and-criteria-chip-tune-v28">
+<style id="sivifal-final-styles">
+/* ===== Preserved CSS layer: sivifal-activity-list-and-criteria-chip-tune-v28 ===== */
+
 /* Compact list visibility control in the activity header. */
 .activity-list-visibility-toggle {
     display: inline-flex !important;
@@ -11200,10 +10099,10 @@ html body #lg-studio-popover.lg-studio-global-portal[hidden] {
     .activity-criterion-code { font-size: 10px !important; }
     .activity-criterion-points { padding: 3px 6px !important; font-size: 10px !important; }
 }
-</style>
 
 
-<style id="sivifal-performance-motion-polish-v29">
+/* ===== Preserved CSS layer: sivifal-performance-motion-polish-v29 ===== */
+
 /* Motion tuned for responsiveness: animate composited properties only. */
 .fade-enter-active,
 .fade-leave-active {
@@ -11297,10 +10196,10 @@ html body #lg-studio-popover.lg-studio-global-portal[hidden] {
         transition: none !important;
     }
 }
-</style>
 
 
-<style id="sivifal-liquid-glass-surface-balance-v30">
+/* ===== Preserved CSS layer: sivifal-liquid-glass-surface-balance-v30 ===== */
+
 /* Match the activity-card Liquid Glass material across the criteria board,
    analysis results and Liquid Glass Studio. Preserve semantic colours/text. */
 
@@ -11443,10 +10342,10 @@ html body #lg-studio-popover.lg-studio-global-portal {
         backdrop-filter: blur(20px) saturate(170%) !important;
     }
 }
-</style>
 
 
-<style id="sivifal-clearer-analysis-and-criteria-glass-v31">
+/* ===== Preserved CSS layer: sivifal-clearer-analysis-and-criteria-glass-v31 ===== */
+
 /* Slightly clearer glass for the two requested regions only.
    Text, borders and semantic status colors remain crisp. */
 
@@ -11592,10 +10491,10 @@ html body #lg-studio-popover.lg-studio-global-portal {
         backdrop-filter: blur(9px) saturate(140%) !important;
     }
 }
-</style>
 
 
-<style id="sivifal-background-alpha-only-v32">
+/* ===== Preserved CSS layer: sivifal-background-alpha-only-v32 ===== */
+
 /*
   Alpha-only Liquid Glass adjustment:
   - expose the wallpaper/background through the surfaces
@@ -11719,10 +10618,10 @@ html body #lg-studio-popover.lg-studio-global-portal {
         backdrop-filter: blur(16px) saturate(175%) !important;
     }
 }
-</style>
 
 
-<style id="sivifal-adaptive-performance-control-v33">
+/* ===== Preserved CSS layer: sivifal-adaptive-performance-control-v33 ===== */
+
 .lg-performance-control {
     display: grid;
     grid-template-columns: 1fr;
@@ -11765,10 +10664,10 @@ html body #lg-studio-popover.lg-studio-global-portal {
     .lg-performance-control { gap: 5px; }
     #lg-performance-mode { min-height: 34px; font-size: 11px; }
 }
-</style>
 
 
-<style id="sivifal-low-end-mobile-activity-layout-v34">
+/* ===== Preserved CSS layer: sivifal-low-end-mobile-activity-layout-v34 ===== */
+
 /* Small phones: give each activity card more horizontal room and a softer shape. */
 @media (max-width: 640px) {
     #activities-list-content.activity-list-body {
@@ -11813,10 +10712,10 @@ html body #lg-studio-popover.lg-studio-global-portal {
         border-radius: 17px !important;
     }
 }
-</style>
 
 
-<style id="sivifal-low-end-glass-cost-v34">
+/* ===== Preserved CSS layer: sivifal-low-end-glass-cost-v34 ===== */
+
 /* Benchmark tier 0-1: retain the glass tint/borders but lower the GPU blur cost. */
 html[data-lg-performance-tier="0"] #app .app-card,
 html[data-lg-performance-tier="1"] #app .app-card,
@@ -11844,11 +10743,10 @@ html[data-lg-performance-tier="2"] #lg-studio-popover {
     -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
     backdrop-filter: blur(10px) saturate(150%) !important;
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-activity-left-spacing-and-analysis-color-v35 ===== */
 
-<style id="sivifal-activity-left-spacing-and-analysis-color-v35">
 /* Activity cards: create a visible breathing gap between the left accent rail and text. */
 #app #activities-list-content .group.app-card {
     padding-left: 26px !important;
@@ -11962,11 +10860,10 @@ html[data-lg-performance-tier="2"] #lg-studio-popover {
         padding: 4px 8px !important;
     }
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-analysis-decision-only-green-yellow-v36 ===== */
 
-<style id="sivifal-analysis-decision-only-green-yellow-v36">
 /* Keep scenario cards glass-neutral; the green/yellow treatment belongs only to the decision row. */
 #app .analysis-results-panel .analysis-scenario-positive,
 #app .analysis-results-panel .analysis-scenario-negative,
@@ -12014,10 +10911,10 @@ html[data-lg-performance-tier="2"] #lg-studio-popover {
     border: 1px solid rgba(180,35,59,.20) !important;
     box-shadow: 0 2px 7px rgba(92,20,35,.09) !important;
 }
-</style>
 
 
-<style id="sivifal-analysis-decision-specificity-fix-v37">
+/* ===== Preserved CSS layer: sivifal-analysis-decision-specificity-fix-v37 ===== */
+
 /* Highest-specificity cleanup: only the decision strip is green or yellow. */
 #app .dashboard-primary > section.app-card > .mt-6.pt-5.border-t.border-slate-200.space-y-3
   > div.analysis-scenario.analysis-scenario-positive,
@@ -12086,14 +10983,10 @@ html[data-lg-performance-tier="2"] #lg-studio-popover {
   border: 1px solid rgba(180,35,59,.20) !important;
   box-shadow: 0 2px 7px rgba(92,20,35,.09) !important;
 }
-</style>
 
 
+/* ===== Preserved CSS layer: sivifal-analysis-negative-banner-only-strong-yellow-v39 ===== */
 
-
-
-
-<style id="sivifal-analysis-negative-banner-only-strong-yellow-v39">
 /* Chỉ tô vàng ô nhỏ chứa dòng KHÔNG NÊN THAM GIA; khung phân tích bên ngoài giữ nền kính trung tính. */
 #app .dashboard-primary > section.app-card > .analysis-results-panel.mt-6.pt-5.border-t.border-slate-200.space-y-3
   > div.analysis-scenario.analysis-scenario-negative,
@@ -12126,21 +11019,20 @@ html[data-lg-performance-tier="2"] #lg-studio-popover {
   border: 1px solid rgba(180,35,59,.20) !important;
   box-shadow: 0 2px 7px rgba(92,20,35,.09) !important;
 }
-</style>
 
 
-<style id="sivifal-static-performance-background-tune">
+/* ===== Preserved CSS layer: sivifal-static-performance-background-tune ===== */
+
 /* Chế độ tiết kiệm và cân bằng: bớt chói, tăng độ đậm màu nhưng vẫn giữ nền Liquid Glass tĩnh. */
 html[data-lgPerformanceTier="0"] #lg-fluid-canvas,
 html[data-lgPerformanceTier="1"] #lg-fluid-canvas,
 html[data-lgPerformanceTier="2"] #lg-fluid-canvas {
     filter: saturate(1.52) contrast(1.13) brightness(.92) !important;
 }
-</style>
 
 
+/* ===== Preserved CSS layer: criteria-modal-proportion-v2 ===== */
 
-<style id="criteria-modal-proportion-v2">
 /* Popup tiêu chí mục tiêu: dáng dọc hơn, phần danh sách đã chọn luôn có vùng hiển thị riêng. */
 #app .assumed-criteria-backdrop {
     position: fixed !important;
@@ -12328,7 +11220,71 @@ html[data-lgPerformanceTier="2"] #lg-fluid-canvas {
         font-size: .8rem !important;
     }
 }
+
+</style>
+<style id="sivifal-wallpaper-even-glow-v40">
+/* Balanced HUST Pearl wallpaper: evenly spread rose, lilac, champagne and teal light. */
+:root { --bg-base: #e7c7d6; }
+html, body {
+    background-color: var(--bg-base, #e7c7d6) !important;
+    background-image:
+        radial-gradient(ellipse 46% 48% at 8% 12%, rgba(190, 56, 112, .25) 0%, transparent 72%),
+        radial-gradient(ellipse 44% 48% at 35% 14%, rgba(151, 105, 192, .19) 0%, transparent 74%),
+        radial-gradient(ellipse 46% 48% at 67% 13%, rgba(239, 156, 128, .21) 0%, transparent 74%),
+        radial-gradient(ellipse 46% 48% at 92% 39%, rgba(202, 83, 130, .20) 0%, transparent 74%),
+        radial-gradient(ellipse 46% 50% at 9% 57%, rgba(102, 174, 193, .19) 0%, transparent 74%),
+        radial-gradient(ellipse 46% 50% at 43% 53%, rgba(215, 108, 157, .16) 0%, transparent 75%),
+        radial-gradient(ellipse 46% 50% at 79% 79%, rgba(148, 112, 190, .19) 0%, transparent 74%),
+        radial-gradient(ellipse 44% 48% at 19% 92%, rgba(220, 159, 101, .18) 0%, transparent 74%),
+        linear-gradient(135deg, #e4c5d5 0%, #e9cedd 48%, #e5c6d2 100%) !important;
+    background-attachment: fixed !important;
+}
+#lg-fluid-canvas {
+    opacity: 1 !important;
+    filter: saturate(1.20) contrast(1.05) brightness(.98) !important;
+}
+html[data-lgPerformanceTier="0"] #lg-fluid-canvas,
+html[data-lgPerformanceTier="1"] #lg-fluid-canvas,
+html[data-lgPerformanceTier="2"] #lg-fluid-canvas,
+html[data-lgPerformanceTier="3"] #lg-fluid-canvas,
+html[data-lgPerformanceTier="4"] #lg-fluid-canvas {
+    filter: saturate(1.20) contrast(1.05) brightness(.98) !important;
+}
 </style>
 
+<style id="sivifal-activity-criterion-responsive-ellipsis-v1">
+/* Mỗi lựa chọn dùng toàn bộ chiều ngang thẻ hoạt động; dấu … co giãn theo kích thước màn hình. */
+#activities-list-content .activity-criterion-chip {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 1 100% !important;
+    box-sizing: border-box !important;
+}
+#activities-list-content .activity-criterion-name {
+    display: block !important;
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+#activities-list-content .activity-criterion-code,
+#activities-list-content .activity-criterion-points,
+#activities-list-content .activity-criterion-check {
+    flex: 0 0 auto !important;
+}
+@media (max-width: 640px) {
+    #activities-list-content .activity-criterion-chip {
+        padding: 7px 9px !important;
+        gap: 5px !important;
+    }
+}
+</style>
 </body>
 </html>
