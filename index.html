@@ -7133,28 +7133,28 @@ html, body{
 
     const THEMES = {
         hustPearl: {
-            label: 'HUST Pearl', mode: 'light', bg: '#f8e4ed', staticBg: '#f5dce7', alpha: 0.34, blend: 'source-over',
-            staticOrbPositions: [[0.15, 0.18], [0.50, 0.16], [0.85, 0.18], [0.15, 0.82], [0.50, 0.84], [0.85, 0.82]],
+            label: 'HUST Pearl', mode: 'light', bg: '#f6e8f0', staticBg: '#f3e3ed', alpha: 0.29, blend: 'source-over',
+            staticOrbPositions: [[0.14, 0.18], [0.50, 0.15], [0.86, 0.18], [0.14, 0.82], [0.50, 0.85], [0.86, 0.82]],
             orbs: [
-                { color: '#ec347d', r: 0.48, sx: 0.62, sy: 0.42 },
-                { color: '#8f49c9', r: 0.47, sx: -0.52, sy: 0.48 },
-                { color: '#ffb72e', r: 0.43, sx: 0.48, sy: -0.50 },
-                { color: '#c9154b', r: 0.47, sx: -0.58, sy: -0.40 },
-                { color: '#f05ca2', r: 0.46, sx: 0.42, sy: 0.58 },
-                { color: '#a45bd4', r: 0.42, sx: -0.40, sy: -0.46 }
+                { color: '#e88bb2', r: 0.43, sx: 0.42, sy: 0.31 },
+                { color: '#ad91cf', r: 0.42, sx: -0.36, sy: 0.34 },
+                { color: '#edbd70', r: 0.40, sx: 0.34, sy: -0.36 },
+                { color: '#d96e91', r: 0.43, sx: -0.40, sy: -0.30 },
+                { color: '#df9abd', r: 0.42, sx: 0.30, sy: 0.38 },
+                { color: '#a88bc9', r: 0.40, sx: -0.32, sy: -0.34 }
             ],
             sparkles: ['#c9154b', '#f04486', '#ffb72e', '#8f49c9', '#d946a8', '#a45bd4', '#f97316', '#9d174d', '#7e22ce']
         },
         roseSunset: {
-            label: 'Rose Gold', mode: 'light', bg: '#f8e8e2', staticBg: '#f4ddd7', alpha: 0.33, blend: 'source-over',
+            label: 'Rose Gold', mode: 'light', bg: '#f7ece8', staticBg: '#f3e6e4', alpha: 0.28, blend: 'source-over',
             staticOrbPositions: [[0.15, 0.18], [0.50, 0.16], [0.85, 0.18], [0.15, 0.82], [0.50, 0.84], [0.85, 0.82]],
             orbs: [
-                { color: '#e83d68', r: 0.47, sx: 0.58, sy: 0.40 },
-                { color: '#f39a33', r: 0.44, sx: -0.50, sy: 0.46 },
-                { color: '#aa56bf', r: 0.46, sx: 0.44, sy: -0.52 },
-                { color: '#c51d4b', r: 0.45, sx: -0.56, sy: -0.38 },
-                { color: '#ffc34d', r: 0.44, sx: 0.40, sy: 0.56 },
-                { color: '#d45b9c', r: 0.42, sx: -0.42, sy: -0.48 }
+                { color: '#df8197', r: 0.43, sx: 0.39, sy: 0.29 },
+                { color: '#e9b66d', r: 0.40, sx: -0.32, sy: 0.33 },
+                { color: '#b296ce', r: 0.42, sx: 0.33, sy: -0.35 },
+                { color: '#d56f86', r: 0.42, sx: -0.38, sy: -0.28 },
+                { color: '#efc77f', r: 0.40, sx: 0.29, sy: 0.36 },
+                { color: '#d99ab5', r: 0.39, sx: -0.31, sy: -0.33 }
             ],
             sparkles: ['#b91c3b', '#f97316', '#fbbf24', '#a855c7', '#ec4899', '#d94680', '#c02655', '#b45309', '#7e22ce']
         },
@@ -7177,6 +7177,8 @@ html, body{
     let height = 0;
     let currentThemeKey = 'hustPearl';
     let speedMultiplier = clamp(Number(root.dataset.lgFluidSpeed || 1), 0, 3);
+    // Nếu nền không bị người dùng tạm dừng nhưng tốc độ lưu bằng 0 do thiết lập cũ, khôi phục tốc độ dịu mặc định.
+    if (speedMultiplier === 0 && root.dataset.lgFluidPaused !== 'true') speedMultiplier = 0.65;
     let densityMultiplier = clamp(Number(root.dataset.lgFluidDensity || 1), 0.2, 2.2);
     let isPaused = root.dataset.lgFluidPaused === 'true' || speedMultiplier === 0;
     const orbStates = Array.from({ length: 6 }, () => ({
@@ -7643,16 +7645,17 @@ html, body{
             const anchor = theme.staticOrbPositions?.[i] || [0.5, 0.5];
             const fixedPosition = !renderProfile.animateOrbs && anchor;
             // Chuyển động nhẹ quanh các điểm neo cố định giúp màu phủ đều, không tụ vào giữa.
-            const x = fixedPosition ? width * anchor[0] : width * anchor[0] + Math.sin(state.px) * 0.075 * width;
-            const y = fixedPosition ? height * anchor[1] : height * anchor[1] + Math.cos(state.py) * 0.075 * height;
-            const radius = maxDim * cfg.r * (renderProfile.animateOrbs ? (1 + Math.sin(state.ps) * 0.16) : 1);
+            const x = fixedPosition ? width * anchor[0] : width * anchor[0] + Math.sin(state.px) * 0.085 * width;
+            const y = fixedPosition ? height * anchor[1] : height * anchor[1] + Math.cos(state.py) * 0.085 * height;
+            const radius = maxDim * cfg.r * (renderProfile.animateOrbs ? (1 + Math.sin(state.ps) * 0.11) : 1);
             const rgb = cfg.rgb;
             const orbAlpha = !renderProfile.animateOrbs
                 ? Math.min(theme.mode === 'dark' ? 0.58 : 0.39, theme.alpha * 1.08)
                 : theme.alpha;
             const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
             gradient.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${orbAlpha})`);
-            gradient.addColorStop(0.5, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${orbAlpha * 0.48})`);
+            gradient.addColorStop(0.42, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${orbAlpha * 0.58})`);
+            gradient.addColorStop(0.78, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${orbAlpha * 0.16})`);
             gradient.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
             ctx.fillStyle = gradient;
             ctx.beginPath();
@@ -11228,33 +11231,26 @@ html[data-lgPerformanceTier="2"] #lg-fluid-canvas {
 }
 
 </style>
-<style id="sivifal-wallpaper-even-glow-v40">
-/* Balanced HUST Pearl wallpaper: evenly spread rose, lilac, champagne and teal light. */
-:root { --bg-base: #e7c7d6; }
+<style id="sivifal-wallpaper-balanced-motion-v41">
+/* Nền HUST Pearl: hồng phấn, ruby nhạt, vàng champagne và lavender; có khoảng sáng nhỏ xen giữa các quầng màu. */
+:root { --bg-base: #f5eaf0; }
 html, body {
-    background-color: var(--bg-base, #e7c7d6) !important;
-    background-image:
-        radial-gradient(ellipse 46% 48% at 8% 12%, rgba(190, 56, 112, .25) 0%, transparent 72%),
-        radial-gradient(ellipse 44% 48% at 35% 14%, rgba(151, 105, 192, .19) 0%, transparent 74%),
-        radial-gradient(ellipse 46% 48% at 67% 13%, rgba(239, 156, 128, .21) 0%, transparent 74%),
-        radial-gradient(ellipse 46% 48% at 92% 39%, rgba(202, 83, 130, .20) 0%, transparent 74%),
-        radial-gradient(ellipse 46% 50% at 9% 57%, rgba(102, 174, 193, .19) 0%, transparent 74%),
-        radial-gradient(ellipse 46% 50% at 43% 53%, rgba(215, 108, 157, .16) 0%, transparent 75%),
-        radial-gradient(ellipse 46% 50% at 79% 79%, rgba(148, 112, 190, .19) 0%, transparent 74%),
-        radial-gradient(ellipse 44% 48% at 19% 92%, rgba(220, 159, 101, .18) 0%, transparent 74%),
-        linear-gradient(135deg, #e4c5d5 0%, #e9cedd 48%, #e5c6d2 100%) !important;
+    background-color: #f5eaf0 !important;
+    background-image: linear-gradient(135deg, #f8edf2 0%, #f2e7f0 48%, #f7eee8 100%) !important;
     background-attachment: fixed !important;
 }
+/* Canvas vẽ các quầng màu gradient chuyển động; lớp nền này chỉ làm màu đệm khi canvas chưa khởi tạo. */
 #lg-fluid-canvas {
     opacity: 1 !important;
-    filter: saturate(1.20) contrast(1.05) brightness(.98) !important;
+    filter: saturate(1.08) contrast(1.025) brightness(1.01) !important;
+    will-change: contents;
 }
-html[data-lgPerformanceTier="0"] #lg-fluid-canvas,
-html[data-lgPerformanceTier="1"] #lg-fluid-canvas,
-html[data-lgPerformanceTier="2"] #lg-fluid-canvas,
-html[data-lgPerformanceTier="3"] #lg-fluid-canvas,
-html[data-lgPerformanceTier="4"] #lg-fluid-canvas {
-    filter: saturate(1.20) contrast(1.05) brightness(.98) !important;
+html[data-lgPerformanceTier] #lg-fluid-canvas {
+    filter: saturate(1.08) contrast(1.025) brightness(1.01) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    /* Tôn trọng thiết lập giảm chuyển động của hệ điều hành. */
+    #lg-fluid-canvas { filter: saturate(1.04) contrast(1.01) brightness(1.01) !important; }
 }
 </style>
 
